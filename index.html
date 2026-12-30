@@ -1,0 +1,42 @@
+<html> 
+  <head>
+    <meta charset = "utf-8">
+    <title> Memo 12a1 </title> 
+  </head>
+  <body> 
+    <h1> Sở thú 12a1 </h1>
+     <!-- 2 mục lớn -->
+    <div class="main-tabs">
+      <button data-target="anh-lop">Ảnh lớp</button>
+      <button data-target="anh-dim">Ảnh dìm</button>
+    </div>
+
+      <!-- Nhánh 1: Ảnh lớp  -->
+   <div class="gallery" data-folder="anh-lop">
+    <h2>Ảnh lớp</h2>
+    <img src="images/lop/1.jpg" alt="Ảnh lớp 1">
+   </div>
+
+  <!-- Nhánh 2: Ảnh dìm-->
+   <div class="sub-folders" data-parent="anh-dim">
+    <button data-folder="khang-khoi">Khang khôi</button>
+    <button data-folder="khanh">Khánh</button>
+    <button data-folder="atuan-mimi">Atuan Mimi</button>
+   </div>
+
+      <!-- 3 hộp ảnh con của Ảnh dìm -->
+   <div class="gallery" data-folder="khang-khoi">
+    <h2>Khang khôi</h2>
+    <img src="images/dim/khang-khoi/1.jpg" alt="Khang khôi 1">
+   </div>
+
+   <div class="gallery" data-folder="khanh">
+    <h2>Khánh</h2>
+    <img src="images/dim/khanh/1.jpg" alt="Khánh 1">
+   </div>
+ 
+   <div class="gallery" data-folder="atuan-mimi">
+    <h2>Atuan Mimi</h2>
+    <img src="images/dim/atuan-mimi/1.jpg" alt="Atuan Mimi 1">
+   </div>
+</body>
