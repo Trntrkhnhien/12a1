@@ -7,11 +7,11 @@
   <style>
     :root {
       --bg: #0f1115;
-      --surface: rgba(20, 23, 30, 0.88);
+      --surface: rgba(18, 21, 28, 0.88);
       --surface-soft: rgba(30, 34, 44, 0.88);
-      --border: rgba(255, 255, 255, 0.14);
+      --border: rgba(255, 255, 255, 0.16);
       --text: #f5f7fa;
-      --muted: #c2c8d4;
+      --muted: #d0d6e2;
     }
 
     * { box-sizing: border-box; }
@@ -25,26 +25,27 @@
       overflow-x: hidden;
     }
 
-.bg-layer {
-  position: fixed;
-  inset: 0;
-  z-index: -2;
-  background: url("img/anhnen.jpg") center / cover no-repeat;
-  filter: blur(2.5px) saturate(1.05) brightness(0.95);
-  transform: scale(1.03);
-  opacity: 0.85;
-}
-.bg-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: linear-gradient(
-    180deg,
-    rgba(10, 12, 16, 0.28) 0%,
-    rgba(10, 12, 16, 0.52) 55%,
-    rgba(10, 12, 16, 0.78) 100%
-  );
-}
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: url("img/anhnen.jpg") center / cover no-repeat;
+      filter: blur(2px) saturate(1.05) brightness(0.95);
+      transform: scale(1.03);
+      opacity: 0.9;
+    }
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba(10, 12, 16, 0.25) 0%,
+        rgba(10, 12, 16, 0.52) 55%,
+        rgba(10, 12, 16, 0.82) 100%
+      );
+    }
+
     .wrap {
       max-width: 1180px;
       margin: 0 auto;
@@ -60,16 +61,33 @@
       text-align: center;
       padding: 24px 12px;
     }
-    .hero h1 {
-      margin: 0;
-      font-size: clamp(2.2rem, 6vw, 4rem);
-      letter-spacing: 0.02em;
-      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
+
+    .curved-title-wrap {
+      width: min(760px, 96vw);
+      margin: 0 auto;
+      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.72));
     }
+    .curved-title-svg {
+      width: 100%;
+      height: auto;
+      overflow: visible;
+      display: block;
+    }
+    .curved-title-text {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 74px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      fill: url(#googleArcGrad);
+      stroke: rgba(15, 17, 21, 0.65);
+      stroke-width: 2.2px;
+      paint-order: stroke fill;
+    }
+
     .hero p {
-      margin: 12px 0 24px;
+      margin: 6px 0 24px;
       color: var(--muted);
-      font-size: 1rem;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.85);
     }
     .scroll-hint {
       display: inline-block;
@@ -80,7 +98,6 @@
       color: var(--text);
       text-decoration: none;
       font-size: 0.9rem;
-      backdrop-filter: blur(8px);
     }
 
     .banner-pair {
@@ -103,21 +120,20 @@
       cursor: pointer;
       background: #1b1f28;
       box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
-      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
     .banner-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      filter: brightness(0.68) contrast(1.05);
-      transition: transform 0.35s ease, filter 0.35s ease;
+      filter: brightness(0.7);
     }
     .banner-box::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(0,0,0,0.22), rgba(0,0,0,0.62));
+      background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.65));
     }
     .banner-box span {
       position: absolute;
@@ -128,22 +144,10 @@
       color: #fff;
       font-size: clamp(1.35rem, 2.6vw, 2rem);
       font-weight: 700;
-      letter-spacing: 0.04em;
       text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
     }
-    .banner-box:hover {
-      transform: translateY(-3px);
-      border-color: rgba(255, 255, 255, 0.45);
-      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
-    }
-    .banner-box:hover img {
-      transform: scale(1.05);
-      filter: brightness(0.8);
-    }
-    .banner-box.active {
-      border-color: #ffffff;
-      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 20px 44px rgba(0, 0, 0, 0.65);
-    }
+    .banner-box:hover { transform: translateY(-3px); }
+    .banner-box.active { border-color: #fff; }
 
     .content-shell {
       margin-top: 26px;
@@ -153,9 +157,7 @@
       border: 1px solid var(--border);
       backdrop-filter: blur(12px);
     }
-    .content-shell.hidden {
-      display: none;
-    }
+    .content-shell.hidden { display: none; }
 
     .content-top {
       display: flex;
@@ -191,9 +193,9 @@
       cursor: pointer;
     }
     .tab-btn.active {
-      background: #ffffff;
+      background: #fff;
       color: #111318;
-      border-color: #ffffff;
+      border-color: #fff;
       font-weight: 700;
     }
 
@@ -215,7 +217,7 @@
 
     .item {
       margin: 0;
-      background: rgba(15, 17, 22, 0.9);
+      background: rgba(15, 17, 22, 0.92);
       border-radius: 10px;
       overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.08);
@@ -238,7 +240,6 @@
       z-index: 2;
       padding: 7px 8px;
       font-size: 13px;
-      color: var(--text);
       text-align: center;
       background: rgba(20, 23, 30, 0.96);
     }
@@ -250,7 +251,22 @@
 
   <div class="wrap">
     <header class="hero">
-      <h1>Sở thú 12a1</h1>
+      <div class="curved-title-wrap">
+        <svg class="curved-title-svg" viewBox="0 0 800 190" role="img" aria-label="Sở thú 12a1">
+          <defs>
+            <path id="titleArc" d="M 65 155 Q 400 28 735 155" />
+            <linearGradient id="googleArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#4285F4" />
+              <stop offset="36%" stop-color="#EA4335" />
+              <stop offset="68%" stop-color="#FBBC05" />
+              <stop offset="100%" stop-color="#34A853" />
+            </linearGradient>
+          </defs>
+          <text class="curved-title-text">
+            <textPath href="#titleArc" startOffset="50%" text-anchor="middle">Sở thú 12a1</textPath>
+          </text>
+        </svg>
+      </div>
       <p>Kéo xuống để chọn kho ảnh lớp hoặc ảnh dìm</p>
       <a class="scroll-hint" href="#chon-muc">↓ Xuống 2 mục</a>
     </header>
@@ -285,23 +301,8 @@
           <button class="tab-btn" data-target="lop-261022">261022</button>
           <button class="tab-btn" data-target="lop-261102">261102</button>
           <button class="tab-btn" data-target="lop-261119">261119</button>
-          <button class="tab-btn" data-target="lop-261121">261121.Suối Mơ</button>
-          <button class="tab-btn" data-target="lop-261120">261120 Văn nghệ</button>
-        </div>
-
-<!-- MỤC 1: ẢNH LỚP -->
-      <section class="panel" id="lop">
-        <div class="tabs" id="lop-tabs">
-          <button class="tab-btn active" data-target="lop-anh">Ảnh</button>
-          <button class="tab-btn" data-target="lop-video">Video</button>
-          <button class="tab-btn" data-target="lop-260207">260207</button>
-          <button class="tab-btn" data-target="lop-261012">261012</button>
-          <button class="tab-btn" data-target="lop-261016">261016</button>
-          <button class="tab-btn" data-target="lop-261020">261020</button>
-          <button class="tab-btn" data-target="lop-261022">261022</button>
-          <button class="tab-btn" data-target="lop-261102">261102</button>
-          <button class="tab-btn" data-target="lop-261119">261119</button>
-          <button class="tab-btn" data-target="lop-261121">261121.Suối Mơ</button>
+          <button class="tab-btn" data-target="lop-261121">261121</button>
+          <button class="tab-btn" data-target="lop-261126">261126</button>
           <button class="tab-btn" data-target="lop-261120">261120 Văn nghệ</button>
         </div>
 
@@ -363,10 +364,17 @@
         </div>
 
         <div class="panel" id="lop-261121">
-          <h3>Ảnh (261121.Suối Mơ)</h3>
+          <h3>Ảnh (261121)</h3>
           <div class="grid" id="grid-261121-anh"></div>
-          <h3>Video (261121.Suối Mơ)</h3>
+          <h3>Video (261121)</h3>
           <div class="video-list" id="grid-261121-video"></div>
+        </div>
+
+        <div class="panel" id="lop-261126">
+          <h3>Ảnh (261126)</h3>
+          <div class="grid" id="grid-261126-anh"></div>
+          <h3>Video (261126)</h3>
+          <div class="video-list" id="grid-261126-video"></div>
         </div>
 
         <div class="panel" id="lop-261120">
@@ -483,35 +491,155 @@
       return arr;
     }
 
+    function fileNameOnly(path) {
+      return path.split("/").pop();
+    }
+
+    function sortByNumber(files) {
+      return [...files].sort((a, b) => {
+        const na = parseInt(fileNameOnly(a).match(/\d+/)?.[0] ?? "999999", 10);
+        const nb = parseInt(fileNameOnly(b).match(/\d+/)?.[0] ?? "999999", 10);
+        return na - nb || a.localeCompare(b, "vi", { numeric: true });
+      });
+    }
+
     const tenRieng = {
       // "513.jpg": "20/11/2026"
     };
 
-    const anhlopAnhNgoai = [
+    const anhlopAnhNgoai = sortByNumber([
+      ...makeRange(16, 83, "JPG"),
+      ...makeRange(84, 107, "jpg"),
       ...makeRange(422, 424, "jpg"),
       ...makeRange(439, 530, "jpg")
-    ];
+    ]);
 
-    const anhlopVideoNgoai = makeRange(428, 438, "mp4");
+    // Video lẻ ở mục "Video": 1-15 nằm ở img/anhlop/, 428-438 nằm ở img/anhlop/video/
+    const anhlopVideoLe = sortByNumber([
+      ...makeRange(1, 15, "mp4").map((f) => `img/anhlop/${f}`),
+      ...makeRange(428, 438, "mp4").map((f) => `img/anhlop/video/${f}`)
+    ]);
+
     const anh260207 = makeRange(562, 636, "jpg");
     const video260207 = makeRange(532, 561, "mp4");
+
+    const albumsLop = [
+      {
+        key: "260207",
+        folder: "img/anhlop/260207/",
+        videoFolder: "img/anhlop/video/",
+        anh: anh260207,
+        video: video260207
+      },
+      {
+        key: "261012",
+        folder: "img/anhlop/261012/",
+        videoFolder: "img/anhlop/261012/",
+        anh: [],
+        video: ["135.mp4", "136.mp4"]
+      },
+      {
+        key: "261016",
+        folder: "img/anhlop/261016/",
+        videoFolder: "img/anhlop/261016/",
+        anh: makeRange(137, 145, "jpg"),
+        video: ["146.mp4", "147.mp4"]
+      },
+      {
+        key: "261020",
+        folder: "img/anhlop/261020/",
+        videoFolder: "img/anhlop/261020/",
+        anh: makeRange(148, 155, "jpg"),
+        video: ["156.mp4", "157.mp4", "158.mp4"]
+      },
+      {
+        key: "261022",
+        folder: "img/anhlop/261022/",
+        videoFolder: "img/anhlop/261022/",
+        anh: [
+          ...makeRange(159, 180, "jpg"),
+          ...makeRange(188, 195, "jpg"),
+          ...makeRange(198, 205, "jpg")
+        ],
+        video: [
+          ...makeRange(181, 187, "mp4"),
+          "196.mp4",
+          "197.mp4",
+          "206.mp4"
+        ]
+      },
+      {
+        key: "261102",
+        folder: "img/anhlop/261102/",
+        videoFolder: "img/anhlop/261102/",
+        anh: makeRange(207, 210, "jpg"),
+        video: []
+      },
+      {
+        key: "261119",
+        folder: "img/anhlop/261119/",
+        videoFolder: "img/anhlop/261119/",
+        anh: makeRange(215, 222, "jpg"),
+        video: ["223.mp4", "224.mp4", "225.mp4"]
+      },
+      {
+        key: "261121",
+        folder: "img/anhlop/261121/",
+        videoFolder: "img/anhlop/261121/",
+        anh: [
+          ...makeRange(227, 255, "jpg"),
+          ...makeRange(257, 267, "jpg"),
+          ...makeRange(273, 283, "jpg")
+        ],
+        video: [
+          "226.mp4",
+          "256.mp4",
+          ...makeRange(268, 272, "mp4")
+        ]
+      },
+      {
+        key: "261126",
+        folder: "img/anhlop/261126/",
+        videoFolder: "img/anhlop/261126/",
+        anh: [
+          ...makeRange(113, 118, "jpg"),
+          ...makeRange(120, 132, "jpg")
+        ],
+        video: [
+          ...makeRange(108, 112, "mp4"),
+          "119.mp4",
+          "133.mp4",
+          "134.mp4",
+          "Hát 20.11.26 [1].mp4",
+          "Hát 20.11.26 [2].mp4",
+          "Hát 20.11.26 [3].mp4"
+        ]
+      },
+      {
+        key: "261120",
+        folder: "img/anhlop/261120 Văn nghệ/",
+        videoFolder: "img/anhlop/261120 Văn nghệ/",
+        anh: [],
+        video: []
+      }
+    ];
 
     function renderImages(folder, files, containerId) {
       const box = document.getElementById(containerId);
       if (!box) return;
       box.innerHTML = "";
 
-      files.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-
-      files.forEach((file, idx) => {
+      const sorted = sortByNumber(files);
+      sorted.forEach((file, idx) => {
+        const name = fileNameOnly(file);
         const figure = document.createElement("figure");
         figure.className = "item";
 
         const caption = document.createElement("figcaption");
-        caption.textContent = tenRieng[file] || `${idx + 1}`;
+        caption.textContent = tenRieng[name] || `${idx + 1}`;
 
         const img = document.createElement("img");
-        img.src = folder + file;
+        img.src = file.includes("/") ? file : folder + file;
         img.alt = caption.textContent;
         img.loading = "lazy";
 
@@ -526,21 +654,21 @@
       if (!box) return;
       box.innerHTML = "";
 
-      files.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
-
-      files.forEach((file, idx) => {
+      const sorted = sortByNumber(files);
+      sorted.forEach((file, idx) => {
+        const name = fileNameOnly(file);
         const figure = document.createElement("figure");
         figure.className = "item";
 
         const caption = document.createElement("figcaption");
-        const label = tenRieng[file] || `${idx + 1}`;
+        const label = tenRieng[name] || `${idx + 1}`;
         caption.textContent = label;
 
         const video = document.createElement("video");
         video.controls = true;
         video.preload = "metadata";
         video.playsInline = true;
-        video.src = folder + file;
+        video.src = file.includes("/") ? file : folder + file;
 
         video.addEventListener("error", () => {
           caption.textContent = `${label} - lỗi tải`;
@@ -552,20 +680,8 @@
       });
     }
 
-renderImages("img/anhlop/", anhlopAnhNgoai, "grid-lop-anh");
-    renderVideos("img/anhlop/video/", anhlopVideoNgoai, "grid-lop-video");
-
-    const albumsLop = [
-      { key: "260207", folder: "img/anhlop/260207/", videoFolder: "img/anhlop/video/", anh: anh260207, video: video260207 },
-      { key: "261012", folder: "img/anhlop/261012/", videoFolder: "img/anhlop/261012/", anh: [], video: [] },
-      { key: "261016", folder: "img/anhlop/261016/", videoFolder: "img/anhlop/261016/", anh: [], video: [] },
-      { key: "261020", folder: "img/anhlop/261020/", videoFolder: "img/anhlop/261020/", anh: [], video: [] },
-      { key: "261022", folder: "img/anhlop/261022/", videoFolder: "img/anhlop/261022/", anh: [], video: [] },
-      { key: "261102", folder: "img/anhlop/261102/", videoFolder: "img/anhlop/261102/", anh: [], video: [] },
-      { key: "261119", folder: "img/anhlop/261119/", videoFolder: "img/anhlop/261119/", anh: [], video: [] },
-      { key: "261121", folder: "img/anhlop/261121.Suối Mơ/", videoFolder: "img/anhlop/261121.Suối Mơ/", anh: [], video: [] },
-      { key: "261120", folder: "img/anhlop/261120 Văn nghệ/", videoFolder: "img/anhlop/261120 Văn nghệ/", anh: [], video: [] }
-    ];
+    renderImages("img/anhlop/", anhlopAnhNgoai, "grid-lop-anh");
+    renderVideos("", anhlopVideoLe, "grid-lop-video");
 
     albumsLop.forEach((a) => {
       renderImages(a.folder, a.anh, `grid-${a.key}-anh`);
