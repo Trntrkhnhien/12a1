@@ -63,9 +63,9 @@
     }
 
     .curved-title-wrap {
-      width: min(760px, 96vw);
+      width: min(920px, 98vw);
       margin: 0 auto;
-      filter: drop-shadow(0 10px 26px rgba(0, 0, 0, 0.72));
+      filter: drop-shadow(0 10px 28px rgba(0, 0, 0, 0.78));
     }
     .curved-title-svg {
       width: 100%;
@@ -75,12 +75,12 @@
     }
     .curved-title-text {
       font-family: "Segoe UI", Arial, sans-serif;
-      font-size: 74px;
+      font-size: 92px;
       font-weight: 900;
       letter-spacing: 2px;
-      fill: url(#googleArcGrad);
-      stroke: rgba(15, 17, 21, 0.65);
-      stroke-width: 2.2px;
+      fill: #ffffff;
+      stroke: rgba(15, 17, 21, 0.55);
+      stroke-width: 2px;
       paint-order: stroke fill;
     }
 
@@ -252,15 +252,9 @@
   <div class="wrap">
     <header class="hero">
       <div class="curved-title-wrap">
-        <svg class="curved-title-svg" viewBox="0 0 800 190" role="img" aria-label="Sở thú 12a1">
+        <svg class="curved-title-svg" viewBox="0 0 960 220" role="img" aria-label="Sở thú 12a1">
           <defs>
-            <path id="titleArc" d="M 65 155 Q 400 28 735 155" />
-            <linearGradient id="googleArcGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#4285F4" />
-              <stop offset="36%" stop-color="#EA4335" />
-              <stop offset="68%" stop-color="#FBBC05" />
-              <stop offset="100%" stop-color="#34A853" />
-            </linearGradient>
+            <path id="titleArc" d="M 60 175 Q 480 24 900 175" />
           </defs>
           <text class="curved-title-text">
             <textPath href="#titleArc" startOffset="50%" text-anchor="middle">Sở thú 12a1</textPath>
@@ -514,7 +508,6 @@
       ...makeRange(439, 530, "jpg")
     ]);
 
-    // Video lẻ ở mục "Video": 1-15 nằm ở img/anhlop/, 428-438 nằm ở img/anhlop/video/
     const anhlopVideoLe = sortByNumber([
       ...makeRange(1, 15, "mp4").map((f) => `img/anhlop/${f}`),
       ...makeRange(428, 438, "mp4").map((f) => `img/anhlop/video/${f}`)
