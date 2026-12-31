@@ -94,17 +94,17 @@
       <button class="tab-btn" data-target="lop-260207">260207</button>
     </div>
 
-    <!-- Lớp -> Ảnh (ngoài img/anhlop/) -->
+    <!-- Lớp -> Ảnh (img/anhlop/) -->
     <div class="panel active" id="lop-anh">
       <div class="grid" id="grid-lop-anh"></div>
     </div>
 
-    <!-- Lớp -> Video (ngoài img/anhlop/) -->
+    <!-- Lớp -> Video (img/anhlop/video/) -->
     <div class="panel" id="lop-video">
       <div class="video-list" id="grid-lop-video"></div>
     </div>
 
-    <!-- Lớp -> Thư mục con 260207 (img/anhlop/260207/) -->
+    <!-- Lớp -> Thư mục con 260207 -->
     <div class="panel" id="lop-260207">
       <h3>Ảnh (260207)</h3>
       <div class="grid" id="grid-260207-anh"></div>
@@ -151,7 +151,6 @@
   </section>
 
   <script>
-    // Chuyển tab
     function setupTabs(tabsId) {
       const container = document.getElementById(tabsId);
       const buttons = container.querySelectorAll(".tab-btn");
@@ -175,7 +174,6 @@
     setupTabs("lop-tabs");
     setupTabs("dim-tabs");
 
-    // Hàm tạo danh sách file liên tiếp (giữ đúng thứ tự số)
     function makeRange(start, end, ext) {
       const arr = [];
       for (let i = start; i <= end; i++) arr.push(`${i}.${ext}`);
@@ -183,74 +181,81 @@
     }
 
     // Nếu muốn đặt tên ngày tháng riêng cho file nào, thêm vào đây (không cần dấu [ ])
-    // Ví dụ: "513.jpg": "20/11/2026"
     const tenRieng = {
       // "513.jpg": "20/11/2026"
     };
 
-    // Danh sách ngoài: img/anhlop/ (đã xếp chuẩn theo số 420 -> 530)
-    const anhlopNgoai = [
-      ...makeRange(420 "mp4"),
+    // Ảnh ngoài: img/anhlop/
+    const anhlopAnhNgoai = [
       ...makeRange(422, 424, "jpg"),
-      ...makeRange(428, 432, "mp4"),
       ...makeRange(439, 530, "jpg")
     ];
 
-    // Danh sách trong thư mục con: img/anhlop/260207/ (đã xếp chuẩn theo số 532 -> 636)
-    const anhlop260207 = [
-      ...makeRange(532, 561, "mp4"),
-      ...makeRange(562, 636, "jpg")
+    // Video ngoài: img/anhlop/video/
+    const anhlopVideoNgoai = [
+      ...makeRange(420, 421, "mp4"),
+      ...makeRange(425, 438, "mp4")
     ];
 
-    function renderMedia(folder, files, imgContainerId, videoContainerId) {
-      const imgBox = document.getElementById(imgContainerId);
-      const vidBox = document.getElementById(videoContainerId);
+    // Ảnh 260207: img/anhlop/260207/
+    const anh260207 = makeRange(562, 636, "jpg");
 
-      // Xếp chuẩn theo số tự nhiên
+    // Video 260207: img/anhlop/video/
+    const video260207 = makeRange(532, 561, "mp4");
+
+    function renderImages(folder, files, containerId) {
+      const box = document.getElementById(containerId);
       files.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
-      let imgCount = 0;
-      let vidCount = 0;
-
-      files.forEach((file) => {
-        const isVideo = file.toLowerCase().endsWith(".mp4");
+      files.forEach((file, idx) => {
         const figure = document.createElement("figure");
         figure.className = "item";
 
         const caption = document.createElement("figcaption");
-        if (isVideo) {
-          vidCount++;
-          caption.textContent = tenRieng[file] || `${vidCount}`;
+        caption.textContent = tenRieng[file] || `${idx + 1}`;
 
-          const video = document.createElement("video");
-          video.controls = true;
-          video.preload = "metadata";
-          const source = document.createElement("source");
-          source.src = folder + file;
-          source.type = "video/mp4";
-          video.appendChild(source);
+        const img = document.createElement("img");
+        img.src = folder + file;
+        img.alt = caption.textContent;
+        img.loading = "lazy";
 
-          figure.appendChild(video);
-          figure.appendChild(caption);
-          vidBox.appendChild(figure);
-        } else {
-          imgCount++;
-          caption.textContent = tenRieng[file] || `${imgCount}`;
-
-          const img = document.createElement("img");
-          img.src = folder + file;
-          img.alt = caption.textContent;
-          img.loading = "lazy";
-
-          figure.appendChild(img);
-          figure.appendChild(caption);
-          imgBox.appendChild(figure);
-        }
+        figure.appendChild(img);
+        figure.appendChild(caption);
+        box.appendChild(figure);
       });
     }
 
-    renderMedia("img/anhlop/", anhlopNgoai, "grid-lop-anh", "grid-lop-video");
-    renderMedia("img/anhlop/260207/", anhlop260207, "grid-260207-anh", "grid-260207-video");
+    function renderVideos(folder, files, containerId) {
+      const box = document.getElementById(containerId);
+      files.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+      files.forEach((file, idx) => {
+        const figure = document.createElement("figure");
+        figure.className = "item";
+
+        const caption = document.createElement("figcaption");
+        caption.textContent = tenRieng[file] || `${idx + 1}`;
+
+        const video = document.createElement("video");
+        video.controls = true;
+        video.preload = "metadata";
+
+        const source = document.createElement("source");
+        source.src = folder + file;
+        source.type = "video/mp4";
+
+        video.appendChild(source);
+        figure.appendChild(video);
+        figure.appendChild(caption);
+        box.appendChild(figure);
+      });
+    }
+
+    renderImages("img/anhlop/", anhlopAnhNgoai, "grid-lop-anh");
+    renderVideos("img/anhlop/video/", anhlopVideoNgoai, "grid-lop-video");
+
+    renderImages("img/anhlop/260207/", anh260207, "grid-260207-anh");
+    renderVideos("img/anhlop/video/", video260207, "grid-260207-video");
   </script>
 </body>
 </html>
