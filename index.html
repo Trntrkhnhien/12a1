@@ -1,42 +1,166 @@
-<html> 
-  <head>
-    <meta charset = "utf-8">
-    <title> Memo 12a1 </title> 
-  </head>
-  <body> 
-    <h1> Sở thú 12a1 </h1>
-     <!-- 2 mục lớn -->
-    <div class="main-tabs">
-      <button data-target="anh-lop">Ảnh lớp</button>
-      <button data-target="anh-dim">Ảnh dìm</button>
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sở thú 12a1</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #f5f5f5;
+    }
+    h1 { margin: 0 0 16px; }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid #444;
+      background: #222;
+      color: #f5f5f5;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: #ffffff;
+      color: #121212;
+      border-color: #ffffff;
+      font-weight: bold;
+    }
+
+    .panel { display: none; }
+    .panel.active { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .grid img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+      background: #1e1e1e;
+    }
+
+    .video-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 12px;
+    }
+    .video-list video {
+      width: 100%;
+      border-radius: 8px;
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+  <h1>Sở thú 12a1</h1>
+
+  <!-- Tab chính -->
+  <div class="tabs" id="main-tabs">
+    <button class="tab-btn active" data-target="lop">Lớp</button>
+    <button class="tab-btn" data-target="anhdim">Ảnh dìm</button>
+  </div>
+
+  <!-- MỤC 1: LỚP -->
+  <section class="panel active" id="lop">
+    <div class="tabs" id="lop-tabs">
+      <button class="tab-btn active" data-target="lop-anh">Ảnh</button>
+      <button class="tab-btn" data-target="lop-video">Video</button>
     </div>
 
-      <!-- Nhánh 1: Ảnh lớp  -->
-   <div class="gallery" data-folder="anh-lop">
-    <h2>Ảnh lớp</h2>
-    <img src="ANH07379.JPG" alt="Ảnh lớp 1">
-   </div>
+    <!-- Lớp -> Ảnh -->
+    <div class="panel active" id="lop-anh">
+      <div class="grid">
+        <img src="img/anhlop/ANH07379.JPG" alt="Ảnh lớp 1">
+        <img src="img/anhlop/DÁN_TÊN_ẢNH_2.jpg" alt="Ảnh lớp 2">
+        <img src="img/anhlop/DÁN_TÊN_ẢNH_3.jpg" alt="Ảnh lớp 3">
+        <!-- Thêm <img> ở đây -->
+      </div>
+    </div>
 
-  <!-- Nhánh 2: Ảnh dìm-->
-   <div class="sub-folders" data-parent="anh-dim">
-    <button data-folder="khang-khoi">Khang khôi</button>
-    <button data-folder="khanh">Khánh</button>
-    <button data-folder="atuan-mimi">Atuan Mimi</button>
-   </div>
+    <!-- Lớp -> Video -->
+    <div class="panel" id="lop-video">
+      <div class="video-list">
+        <video controls preload="metadata">
+          <source src="img/anhlop/DÁN_TÊN_VIDEO_1.mp4" type="video/mp4">
+        </video>
+        <!-- Thêm <video> ở đây -->
+      </div>
+    </div>
+  </section>
 
-      <!-- 3 hộp ảnh con của Ảnh dìm -->
-   <div class="gallery" data-folder="khang-khoi">
-    <h2>Khang khôi</h2>
-    <img src="images/dim/khang-khoi/1.jpg" alt="Khang khôi 1">
-   </div>
+  <!-- MỤC 2: ẢNH DÌM -->
+  <section class="panel" id="anhdim">
+    <div class="tabs" id="dim-tabs">
+      <button class="tab-btn active" data-target="dim-khangkhoi">Khang khôi</button>
+      <button class="tab-btn" data-target="dim-khanh">Khánh</button>
+      <button class="tab-btn" data-target="dim-atuanmimi">Atuan Mimi</button>
+    </div>
 
-   <div class="gallery" data-folder="khanh">
-    <h2>Khánh</h2>
-    <img src="images/dim/khanh/1.jpg" alt="Khánh 1">
-   </div>
- 
-   <div class="gallery" data-folder="atuan-mimi">
-    <h2>Atuan Mimi</h2>
-    <img src="images/dim/atuan-mimi/1.jpg" alt="Atuan Mimi 1">
-   </div>
+    <!-- Thư mục: img/anhdim/khangkhoi/ -->
+    <div class="panel active" id="dim-khangkhoi">
+      <div class="grid">
+        <img src="img/anhdim/khangkhoi/DÁN_TÊN_ẢNH_1.jpg" alt="Khang khôi 1">
+        <img src="img/anhdim/khangkhoi/DÁN_TÊN_ẢNH_2.jpg" alt="Khang khôi 2">
+        <!-- Thêm <img> ở đây -->
+      </div>
+    </div>
+
+    <!-- Thư mục: img/anhdim/khanh/ -->
+    <div class="panel" id="dim-khanh">
+      <div class="grid">
+        <img src="img/anhdim/khanh/DÁN_TÊN_ẢNH_1.jpg" alt="Khánh 1">
+        <img src="img/anhdim/khanh/DÁN_TÊN_ẢNH_2.jpg" alt="Khánh 2">
+        <!-- Thêm <img> ở đây -->
+      </div>
+    </div>
+
+    <!-- Thư mục: img/anhdim/atuanmimi/ -->
+    <div class="panel" id="dim-atuanmimi">
+      <div class="grid">
+        <img src="img/anhdim/atuanmimi/DÁN_TÊN_ẢNH_1.jpg" alt="Atuan Mimi 1">
+        <img src="img/anhdim/atuanmimi/DÁN_TÊN_ẢNH_2.jpg" alt="Atuan Mimi 2">
+        <!-- Thêm <img> ở đây -->
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function setupTabs(tabsId) {
+      const container = document.getElementById(tabsId);
+      const buttons = container.querySelectorAll(".tab-btn");
+
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetId = btn.dataset.target;
+
+          buttons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+
+          const panels = Array.from(buttons).map((b) => document.getElementById(b.dataset.target));
+          panels.forEach((panel) => {
+            if (panel) panel.classList.toggle("active", panel.id === targetId);
+          });
+        });
+      });
+    }
+
+    setupTabs("main-tabs");
+    setupTabs("lop-tabs");
+    setupTabs("dim-tabs");
+  </script>
 </body>
+</html>
