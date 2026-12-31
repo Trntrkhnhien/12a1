@@ -70,10 +70,13 @@
       background: #000;
     }
     .item figcaption {
+      position: relative;
+      z-index: 2;
       padding: 6px 8px;
       font-size: 13px;
-      color: #ccc;
+      color: #f5f5f5;
       text-align: center;
+      background: #1e1e1e;
     }
   </style>
 </head>
@@ -174,9 +177,12 @@
     setupTabs("lop-tabs");
     setupTabs("dim-tabs");
 
-    function makeRange(start, end, ext) {
+    function makeRange(start, end, ext, exclude = []) {
+      const skip = new Set(exclude);
       const arr = [];
-      for (let i = start; i <= end; i++) arr.push(`${i}.${ext}`);
+      for (let i = start; i <= end; i++) {
+        if (!skip.has(i)) arr.push(`${i}.${ext}`);
+      }
       return arr;
     }
 
@@ -191,10 +197,9 @@
       ...makeRange(439, 530, "jpg")
     ];
 
-    // Video ngoài: img/anhlop/video/
+    // Video ngoài: img/anhlop/video/ (đã bỏ 420, 421, 425, 426, 427)
     const anhlopVideoNgoai = [
-      ...makeRange(420, 421, "mp4"),
-      ...makeRange(425, 438, "mp4")
+      ...makeRange(428, 438, "mp4")
     ];
 
     // Ảnh 260207: img/anhlop/260207/
@@ -205,6 +210,9 @@
 
     function renderImages(folder, files, containerId) {
       const box = document.getElementById(containerId);
+      if (!box) return;
+      box.innerHTML = "";
+
       files.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
       files.forEach((file, idx) => {
@@ -227,6 +235,9 @@
 
     function renderVideos(folder, files, containerId) {
       const box = document.getElementById(containerId);
+      if (!box) return;
+      box.innerHTML = "";
+
       files.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
 
       files.forEach((file, idx) => {
@@ -234,17 +245,19 @@
         figure.className = "item";
 
         const caption = document.createElement("figcaption");
-        caption.textContent = tenRieng[file] || `${idx + 1}`;
+        const label = tenRieng[file] || `${idx + 1}`;
+        caption.textContent = `${label} (${file})`;
 
         const video = document.createElement("video");
         video.controls = true;
         video.preload = "metadata";
+        video.playsInline = true;
+        video.src = folder + file;
 
-        const source = document.createElement("source");
-        source.src = folder + file;
-        source.type = "video/mp4";
+        video.addEventListener("error", () => {
+          caption.textContent = `${label} (${file}) - lỗi tải`;
+        });
 
-        video.appendChild(source);
         figure.appendChild(video);
         figure.appendChild(caption);
         box.appendChild(figure);
