@@ -279,6 +279,30 @@
           <button class="tab-btn active" data-target="lop-anh">Ảnh</button>
           <button class="tab-btn" data-target="lop-video">Video</button>
           <button class="tab-btn" data-target="lop-260207">260207</button>
+          <button class="tab-btn" data-target="lop-261012">261012</button>
+          <button class="tab-btn" data-target="lop-261016">261016</button>
+          <button class="tab-btn" data-target="lop-261020">261020</button>
+          <button class="tab-btn" data-target="lop-261022">261022</button>
+          <button class="tab-btn" data-target="lop-261102">261102</button>
+          <button class="tab-btn" data-target="lop-261119">261119</button>
+          <button class="tab-btn" data-target="lop-261121">261121.Suối Mơ</button>
+          <button class="tab-btn" data-target="lop-261120">261120 Văn nghệ</button>
+        </div>
+
+<!-- MỤC 1: ẢNH LỚP -->
+      <section class="panel" id="lop">
+        <div class="tabs" id="lop-tabs">
+          <button class="tab-btn active" data-target="lop-anh">Ảnh</button>
+          <button class="tab-btn" data-target="lop-video">Video</button>
+          <button class="tab-btn" data-target="lop-260207">260207</button>
+          <button class="tab-btn" data-target="lop-261012">261012</button>
+          <button class="tab-btn" data-target="lop-261016">261016</button>
+          <button class="tab-btn" data-target="lop-261020">261020</button>
+          <button class="tab-btn" data-target="lop-261022">261022</button>
+          <button class="tab-btn" data-target="lop-261102">261102</button>
+          <button class="tab-btn" data-target="lop-261119">261119</button>
+          <button class="tab-btn" data-target="lop-261121">261121.Suối Mơ</button>
+          <button class="tab-btn" data-target="lop-261120">261120 Văn nghệ</button>
         </div>
 
         <div class="panel active" id="lop-anh">
@@ -292,9 +316,64 @@
         <div class="panel" id="lop-260207">
           <h3>Ảnh (260207)</h3>
           <div class="grid" id="grid-260207-anh"></div>
-
           <h3>Video (260207)</h3>
           <div class="video-list" id="grid-260207-video"></div>
+        </div>
+
+        <div class="panel" id="lop-261012">
+          <h3>Ảnh (261012)</h3>
+          <div class="grid" id="grid-261012-anh"></div>
+          <h3>Video (261012)</h3>
+          <div class="video-list" id="grid-261012-video"></div>
+        </div>
+
+        <div class="panel" id="lop-261016">
+          <h3>Ảnh (261016)</h3>
+          <div class="grid" id="grid-261016-anh"></div>
+          <h3>Video (261016)</h3>
+          <div class="video-list" id="grid-261016-video"></div>
+        </div>
+
+        <div class="panel" id="lop-261020">
+          <h3>Ảnh (261020)</h3>
+          <div class="grid" id="grid-261020-anh"></div>
+          <h3>Video (261020)</h3>
+          <div class="video-list" id="grid-261020-video"></div>
+        </div>
+
+        <div class="panel" id="lop-261022">
+          <h3>Ảnh (261022)</h3>
+          <div class="grid" id="grid-261022-anh"></div>
+          <h3>Video (261022)</h3>
+          <div class="video-list" id="grid-261022-video"></div>
+        </div>
+
+        <div class="panel" id="lop-261102">
+          <h3>Ảnh (261102)</h3>
+          <div class="grid" id="grid-261102-anh"></div>
+          <h3>Video (261102)</h3>
+          <div class="video-list" id="grid-261102-video"></div>
+        </div>
+
+        <div class="panel" id="lop-261119">
+          <h3>Ảnh (261119)</h3>
+          <div class="grid" id="grid-261119-anh"></div>
+          <h3>Video (261119)</h3>
+          <div class="video-list" id="grid-261119-video"></div>
+        </div>
+
+        <div class="panel" id="lop-261121">
+          <h3>Ảnh (261121.Suối Mơ)</h3>
+          <div class="grid" id="grid-261121-anh"></div>
+          <h3>Video (261121.Suối Mơ)</h3>
+          <div class="video-list" id="grid-261121-video"></div>
+        </div>
+
+        <div class="panel" id="lop-261120">
+          <h3>Ảnh (261120 Văn nghệ)</h3>
+          <div class="grid" id="grid-261120-anh"></div>
+          <h3>Video (261120 Văn nghệ)</h3>
+          <div class="video-list" id="grid-261120-video"></div>
         </div>
       </section>
 
@@ -473,11 +552,25 @@
       });
     }
 
-    renderImages("img/anhlop/", anhlopAnhNgoai, "grid-lop-anh");
+renderImages("img/anhlop/", anhlopAnhNgoai, "grid-lop-anh");
     renderVideos("img/anhlop/video/", anhlopVideoNgoai, "grid-lop-video");
 
-    renderImages("img/anhlop/260207/", anh260207, "grid-260207-anh");
-    renderVideos("img/anhlop/video/", video260207, "grid-260207-video");
+    const albumsLop = [
+      { key: "260207", folder: "img/anhlop/260207/", videoFolder: "img/anhlop/video/", anh: anh260207, video: video260207 },
+      { key: "261012", folder: "img/anhlop/261012/", videoFolder: "img/anhlop/261012/", anh: [], video: [] },
+      { key: "261016", folder: "img/anhlop/261016/", videoFolder: "img/anhlop/261016/", anh: [], video: [] },
+      { key: "261020", folder: "img/anhlop/261020/", videoFolder: "img/anhlop/261020/", anh: [], video: [] },
+      { key: "261022", folder: "img/anhlop/261022/", videoFolder: "img/anhlop/261022/", anh: [], video: [] },
+      { key: "261102", folder: "img/anhlop/261102/", videoFolder: "img/anhlop/261102/", anh: [], video: [] },
+      { key: "261119", folder: "img/anhlop/261119/", videoFolder: "img/anhlop/261119/", anh: [], video: [] },
+      { key: "261121", folder: "img/anhlop/261121.Suối Mơ/", videoFolder: "img/anhlop/261121.Suối Mơ/", anh: [], video: [] },
+      { key: "261120", folder: "img/anhlop/261120 Văn nghệ/", videoFolder: "img/anhlop/261120 Văn nghệ/", anh: [], video: [] }
+    ];
+
+    albumsLop.forEach((a) => {
+      renderImages(a.folder, a.anh, `grid-${a.key}-anh`);
+      renderVideos(a.videoFolder, a.video, `grid-${a.key}-video`);
+    });
   </script>
 </body>
 </html>
