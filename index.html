@@ -5,16 +5,173 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sở thú 12a1</title>
   <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      padding: 20px;
-      font-family: Arial, sans-serif;
-      background: #121212;
-      color: #f5f5f5;
+    :root {
+      --bg: #0f1115;
+      --surface: rgba(20, 23, 30, 0.86);
+      --surface-soft: rgba(30, 34, 44, 0.85);
+      --border: rgba(255, 255, 255, 0.14);
+      --text: #f5f7fa;
+      --muted: #c2c8d4;
     }
-    h1 { margin: 0 0 16px; }
-    h3 { margin: 20px 0 12px; color: #ddd; }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; }
+
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Ảnh nền chìm toàn trang */
+    .bg-layer {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background: url("img/anhnen.jpg") center / cover no-repeat;
+      filter: blur(8px) saturate(0.85);
+      transform: scale(1.06);
+      opacity: 0.35;
+    }
+    .bg-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(circle at top, rgba(15, 17, 21, 0.55), rgba(10, 12, 16, 0.92));
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+
+    /* Màn chào đầu trang */
+    .hero {
+      min-height: 56vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 24px 12px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: clamp(2.2rem, 6vw, 4rem);
+      letter-spacing: 0.02em;
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.65);
+    }
+    .hero p {
+      margin: 12px 0 24px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .scroll-hint {
+      display: inline-block;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.9rem;
+      backdrop-filter: blur(8px);
+    }
+
+    /* 2 ô banner ngang kiểu ảnh mẫu */
+    .banner-pair {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 12px;
+    }
+    @media (max-width: 760px) {
+      .banner-pair { grid-template-columns: 1fr; }
+    }
+
+    .banner-box {
+      position: relative;
+      height: 210px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      padding: 0;
+      cursor: pointer;
+      background: #1b1f28;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .banner-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.68) contrast(1.05);
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+    .banner-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.22), rgba(0,0,0,0.62));
+    }
+    .banner-box span {
+      position: relative;
+      z-index: 2;
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: clamp(1.35rem, 2.6vw, 2rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+    }
+    .banner-box:hover {
+      transform: translateY(-3px);
+      border-color: rgba(255, 255, 255, 0.45);
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.6);
+    }
+    .banner-box:hover img {
+      transform: scale(1.05);
+      filter: brightness(0.8);
+    }
+    .banner-box.active {
+      border-color: #ffffff;
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 20px 44px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Khu nội dung sau khi bấm 1 trong 2 ô */
+    .content-shell {
+      margin-top: 26px;
+      padding: 20px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .content-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .back-btn {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    h3 { margin: 22px 0 12px; color: var(--muted); font-size: 1rem; }
 
     .tabs {
       display: flex;
@@ -24,17 +181,17 @@
     }
     .tab-btn {
       padding: 8px 14px;
-      border: 1px solid #444;
-      background: #222;
-      color: #f5f5f5;
-      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 10px;
       cursor: pointer;
     }
     .tab-btn.active {
       background: #ffffff;
-      color: #121212;
+      color: #111318;
       border-color: #ffffff;
-      font-weight: bold;
+      font-weight: 700;
     }
 
     .panel { display: none; }
@@ -53,10 +210,10 @@
 
     .item {
       margin: 0;
-      background: #1e1e1e;
-      border-radius: 8px;
+      background: rgba(15, 17, 22, 0.9);
+      border-radius: 10px;
       overflow: hidden;
-      border: 1px solid #2c2c2c;
+      border: 1px solid rgba(255, 255, 255, 0.08);
     }
     .item img {
       width: 100%;
@@ -72,88 +229,135 @@
     .item figcaption {
       position: relative;
       z-index: 2;
-      padding: 6px 8px;
+      padding: 7px 8px;
       font-size: 13px;
-      color: #f5f5f5;
+      color: var(--text);
       text-align: center;
-      background: #1e1e1e;
+      background: rgba(20, 23, 30, 0.96);
     }
   </style>
 </head>
 <body>
-  <h1>Sở thú 12a1</h1>
+  <div class="bg-layer" aria-hidden="true"></div>
+  <div class="bg-overlay" aria-hidden="true"></div>
 
-  <!-- Tab chính -->
-  <div class="tabs" id="main-tabs">
-    <button class="tab-btn active" data-target="lop">Lớp</button>
-    <button class="tab-btn" data-target="anhdim">Ảnh dìm</button>
+  <div class="wrap">
+    <!-- Mở web thấy ảnh nền chìm + tiêu đề, kéo xuống là 2 ô -->
+    <header class="hero">
+      <h1>Sở thú 12a1</h1>
+      <p>Kéo xuống để chọn kho ảnh lớp hoặc ảnh dìm</p>
+      <a class="scroll-hint" href="#chon-muc">↓ Xuống 2 mục</a>
+    </header>
+
+    <!-- 2 ô banner: box1 = Ảnh lớp, box2 = Ảnh dìm -->
+    <section class="banner-pair" id="chon-muc" aria-label="Chọn mục">
+      <button type="button" class="banner-box active" data-target="lop" id="btn-lop">
+        <img src="img/box1.jpg" alt="Ảnh lớp">
+        <span>Ảnh lớp</span>
+      </button>
+
+      <button type="button" class="banner-box" data-target="anhdim" id="btn-anhdim">
+        <img src="img/box2.jpg" alt="Ảnh dìm">
+        <span>Ảnh dìm</span>
+      </button>
+    </section>
+
+    <!-- Nội dung bên trong sau khi bấm -->
+    <main class="content-shell" id="noi-dung">
+      <div class="content-top">
+        <strong id="section-title">Ảnh lớp</strong>
+        <button type="button" class="back-btn" id="back-top">↑ Lên đầu trang</button>
+      </div>
+
+      <!-- MỤC 1: ẢNH LỚP -->
+      <section class="panel active" id="lop">
+        <div class="tabs" id="lop-tabs">
+          <button class="tab-btn active" data-target="lop-anh">Ảnh</button>
+          <button class="tab-btn" data-target="lop-video">Video</button>
+          <button class="tab-btn" data-target="lop-260207">260207</button>
+        </div>
+
+        <div class="panel active" id="lop-anh">
+          <div class="grid" id="grid-lop-anh"></div>
+        </div>
+
+        <div class="panel" id="lop-video">
+          <div class="video-list" id="grid-lop-video"></div>
+        </div>
+
+        <div class="panel" id="lop-260207">
+          <h3>Ảnh (260207)</h3>
+          <div class="grid" id="grid-260207-anh"></div>
+
+          <h3>Video (260207)</h3>
+          <div class="video-list" id="grid-260207-video"></div>
+        </div>
+      </section>
+
+      <!-- MỤC 2: ẢNH DÌM -->
+      <section class="panel" id="anhdim">
+        <div class="tabs" id="dim-tabs">
+          <button class="tab-btn active" data-target="dim-khangkhoi">Khang khôi</button>
+          <button class="tab-btn" data-target="dim-khanh">Khánh</button>
+          <button class="tab-btn" data-target="dim-atuanmimi">Atuan Mimi</button>
+        </div>
+
+        <div class="panel active" id="dim-khangkhoi">
+          <div class="grid">
+            <figure class="item">
+              <img src="img/anhdim/khangkhoi/1.jpg" alt="Khang khôi 1" loading="lazy">
+              <figcaption>1</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="panel" id="dim-khanh">
+          <div class="grid">
+            <figure class="item">
+              <img src="img/anhdim/khanh/1.jpg" alt="Khánh 1" loading="lazy">
+              <figcaption>1</figcaption>
+            </figure>
+          </div>
+        </div>
+
+        <div class="panel" id="dim-atuanmimi">
+          <div class="grid">
+            <figure class="item">
+              <img src="img/anhdim/atuanmimi/1.jpg" alt="Atuan Mimi 1" loading="lazy">
+              <figcaption>1</figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+    </main>
   </div>
 
-  <!-- MỤC 1: LỚP -->
-  <section class="panel active" id="lop">
-    <div class="tabs" id="lop-tabs">
-      <button class="tab-btn active" data-target="lop-anh">Ảnh</button>
-      <button class="tab-btn" data-target="lop-video">Video</button>
-      <button class="tab-btn" data-target="lop-260207">260207</button>
-    </div>
-
-    <!-- Lớp -> Ảnh (img/anhlop/) -->
-    <div class="panel active" id="lop-anh">
-      <div class="grid" id="grid-lop-anh"></div>
-    </div>
-
-    <!-- Lớp -> Video (img/anhlop/video/) -->
-    <div class="panel" id="lop-video">
-      <div class="video-list" id="grid-lop-video"></div>
-    </div>
-
-    <!-- Lớp -> Thư mục con 260207 -->
-    <div class="panel" id="lop-260207">
-      <h3>Ảnh (260207)</h3>
-      <div class="grid" id="grid-260207-anh"></div>
-
-      <h3>Video (260207)</h3>
-      <div class="video-list" id="grid-260207-video"></div>
-    </div>
-  </section>
-
-  <!-- MỤC 2: ẢNH DÌM -->
-  <section class="panel" id="anhdim">
-    <div class="tabs" id="dim-tabs">
-      <button class="tab-btn active" data-target="dim-khangkhoi">Khang khôi</button>
-      <button class="tab-btn" data-target="dim-khanh">Khánh</button>
-      <button class="tab-btn" data-target="dim-atuanmimi">Atuan Mimi</button>
-    </div>
-
-    <div class="panel active" id="dim-khangkhoi">
-      <div class="grid">
-        <figure class="item">
-          <img src="img/anhdim/khangkhoi/1.jpg" alt="Khang khôi 1" loading="lazy">
-          <figcaption>1</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="panel" id="dim-khanh">
-      <div class="grid">
-        <figure class="item">
-          <img src="img/anhdim/khanh/1.jpg" alt="Khánh 1" loading="lazy">
-          <figcaption>1</figcaption>
-        </figure>
-      </div>
-    </div>
-
-    <div class="panel" id="dim-atuanmimi">
-      <div class="grid">
-        <figure class="item">
-          <img src="img/anhdim/atuanmimi/1.jpg" alt="Atuan Mimi 1" loading="lazy">
-          <figcaption>1</figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
   <script>
+    // Chuyển giữa 2 ô banner chính
+    const bannerButtons = document.querySelectorAll(".banner-box");
+    const sectionTitle = document.getElementById("section-title");
+    const contentShell = document.getElementById("noi-dung");
+
+    bannerButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.target;
+
+        bannerButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+
+        document.getElementById("lop").classList.toggle("active", targetId === "lop");
+        document.getElementById("anhdim").classList.toggle("active", targetId === "anhdim");
+        sectionTitle.textContent = targetId === "lop" ? "Ảnh lớp" : "Ảnh dìm";
+
+        contentShell.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    document.getElementById("back-top").addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Chuyển tab con
     function setupTabs(tabsId) {
       const container = document.getElementById(tabsId);
       const buttons = container.querySelectorAll(".tab-btn");
@@ -173,7 +377,6 @@
       });
     }
 
-    setupTabs("main-tabs");
     setupTabs("lop-tabs");
     setupTabs("dim-tabs");
 
@@ -186,7 +389,7 @@
       return arr;
     }
 
-    // Nếu muốn đặt tên ngày tháng riêng cho file nào, thêm vào đây (không cần dấu [ ])
+    // Đặt tên ngày tháng riêng nếu cần (không cần ngoặc vuông)
     const tenRieng = {
       // "513.jpg": "20/11/2026"
     };
@@ -198,9 +401,7 @@
     ];
 
     // Video ngoài: img/anhlop/video/ (đã bỏ 420, 421, 425, 426, 427)
-    const anhlopVideoNgoai = [
-      ...makeRange(428, 438, "mp4")
-    ];
+    const anhlopVideoNgoai = makeRange(428, 438, "mp4");
 
     // Ảnh 260207: img/anhlop/260207/
     const anh260207 = makeRange(562, 636, "jpg");
