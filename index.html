@@ -141,7 +141,6 @@
       box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 20px 44px rgba(0, 0, 0, 0.65);
     }
 
-    /* Mặc định ẩn hoàn toàn khung nội dung khi mới vào web */
     .content-shell {
       margin-top: 26px;
       padding: 20px;
@@ -201,11 +200,13 @@
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: 12px;
+      align-items: start;
     }
     .video-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 12px;
+      align-items: start;
     }
 
     .item {
@@ -223,6 +224,8 @@
     }
     .item video {
       width: 100%;
+      height: 220px;
+      object-fit: cover;
       display: block;
       background: #000;
     }
@@ -339,7 +342,6 @@
       btn.addEventListener("click", () => {
         const targetId = btn.dataset.target;
 
-        // Bấm lại đúng ô đang mở thì thu gọn luôn
         if (currentSection === targetId && !contentShell.classList.contains("hidden")) {
           contentShell.classList.add("hidden");
           bannerButtons.forEach((b) => b.classList.remove("active"));
