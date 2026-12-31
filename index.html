@@ -246,7 +246,7 @@
 
         const caption = document.createElement("figcaption");
         const label = tenRieng[file] || `${idx + 1}`;
-        caption.textContent = `${label} (${file})`;
+        caption.textContent = `${label}`;
 
         const video = document.createElement("video");
         video.controls = true;
@@ -255,7 +255,7 @@
         video.src = folder + file;
 
         video.addEventListener("error", () => {
-          caption.textContent = `${label} (${file}) - lỗi tải`;
+          caption.textContent = `${label} `;
         });
 
         figure.appendChild(video);
