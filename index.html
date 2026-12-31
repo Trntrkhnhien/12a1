@@ -30,17 +30,21 @@
       inset: 0;
       z-index: -2;
       background: url("img/anhnen.jpg") center / cover no-repeat;
-      filter: blur(8px) saturate(0.85);
-      transform: scale(1.06);
-      opacity: 0.35;
-    }
-    .bg-overlay {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      background: radial-gradient(circle at top, rgba(15, 17, 21, 0.55), rgba(10, 12, 16, 0.92));
-    }
-
+      filter: blur(2.5px) saturate(1.05) brightness(0.95);
+      transform: scale(1.03);
+      opacity: 0.85;
+   }
+.bg-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 12, 16, 0.28) 0%,
+    rgba(10, 12, 16, 0.52) 55%,
+    rgba(10, 12, 16, 0.78) 100%
+  );
+}
     .wrap {
       max-width: 1180px;
       margin: 0 auto;
