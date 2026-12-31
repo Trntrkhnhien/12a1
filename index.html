@@ -14,6 +14,7 @@
       color: #f5f5f5;
     }
     h1 { margin: 0 0 16px; }
+    h3 { margin: 20px 0 12px; color: #ddd; }
 
     .tabs {
       display: flex;
@@ -44,24 +45,35 @@
       grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
       gap: 12px;
     }
-    .grid img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 8px;
-      display: block;
-      background: #1e1e1e;
-    }
-
     .video-list {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 12px;
     }
-    .video-list video {
-      width: 100%;
+
+    .item {
+      margin: 0;
+      background: #1e1e1e;
       border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #2c2c2c;
+    }
+    .item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    .item video {
+      width: 100%;
+      display: block;
       background: #000;
+    }
+    .item figcaption {
+      padding: 6px 8px;
+      font-size: 13px;
+      color: #ccc;
+      text-align: center;
     }
   </style>
 </head>
@@ -79,26 +91,26 @@
     <div class="tabs" id="lop-tabs">
       <button class="tab-btn active" data-target="lop-anh">Ảnh</button>
       <button class="tab-btn" data-target="lop-video">Video</button>
+      <button class="tab-btn" data-target="lop-260207">260207</button>
     </div>
 
-    <!-- Lớp -> Ảnh -->
+    <!-- Lớp -> Ảnh (ngoài img/anhlop/) -->
     <div class="panel active" id="lop-anh">
-      <div class="grid">
-        <img src="img/anhlop/513.jpg" alt="1">
-        <img src="img/anhlop/514.jpg" alt="2">
-        <img src="img/anhlop/515.jpg" alt="3">
-        <!-- Thêm <img> ở đây -->
-      </div>
+      <div class="grid" id="grid-lop-anh"></div>
     </div>
 
-    <!-- Lớp -> Video -->
+    <!-- Lớp -> Video (ngoài img/anhlop/) -->
     <div class="panel" id="lop-video">
-      <div class="video-list">
-        <video controls preload="metadata">
-          <source src="img/anhlop/DÁN_TÊN_VIDEO_1.mp4" type="video/mp4">
-        </video>
-        <!-- Thêm <video> ở đây -->
-      </div>
+      <div class="video-list" id="grid-lop-video"></div>
+    </div>
+
+    <!-- Lớp -> Thư mục con 260207 (img/anhlop/260207/) -->
+    <div class="panel" id="lop-260207">
+      <h3>Ảnh (260207)</h3>
+      <div class="grid" id="grid-260207-anh"></div>
+
+      <h3>Video (260207)</h3>
+      <div class="video-list" id="grid-260207-video"></div>
     </div>
   </section>
 
@@ -110,35 +122,36 @@
       <button class="tab-btn" data-target="dim-atuanmimi">Atuan Mimi</button>
     </div>
 
-    <!-- Thư mục: img/anhdim/khangkhoi/ -->
     <div class="panel active" id="dim-khangkhoi">
       <div class="grid">
-        <img src="img/anhdim/khangkhoi/DÁN_TÊN_ẢNH_1.jpg" alt="Khang khôi 1">
-        <img src="img/anhdim/khangkhoi/DÁN_TÊN_ẢNH_2.jpg" alt="Khang khôi 2">
-        <!-- Thêm <img> ở đây -->
+        <figure class="item">
+          <img src="img/anhdim/khangkhoi/1.jpg" alt="Khang khôi 1" loading="lazy">
+          <figcaption>1</figcaption>
+        </figure>
       </div>
     </div>
 
-    <!-- Thư mục: img/anhdim/khanh/ -->
     <div class="panel" id="dim-khanh">
       <div class="grid">
-        <img src="img/anhdim/khanh/DÁN_TÊN_ẢNH_1.jpg" alt="Khánh 1">
-        <img src="img/anhdim/khanh/DÁN_TÊN_ẢNH_2.jpg" alt="Khánh 2">
-        <!-- Thêm <img> ở đây -->
+        <figure class="item">
+          <img src="img/anhdim/khanh/1.jpg" alt="Khánh 1" loading="lazy">
+          <figcaption>1</figcaption>
+        </figure>
       </div>
     </div>
 
-    <!-- Thư mục: img/anhdim/atuanmimi/ -->
     <div class="panel" id="dim-atuanmimi">
       <div class="grid">
-        <img src="img/anhdim/atuanmimi/DÁN_TÊN_ẢNH_1.jpg" alt="Atuan Mimi 1">
-        <img src="img/anhdim/atuanmimi/DÁN_TÊN_ẢNH_2.jpg" alt="Atuan Mimi 2">
-        <!-- Thêm <img> ở đây -->
+        <figure class="item">
+          <img src="img/anhdim/atuanmimi/1.jpg" alt="Atuan Mimi 1" loading="lazy">
+          <figcaption>1</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
   <script>
+    // Chuyển tab
     function setupTabs(tabsId) {
       const container = document.getElementById(tabsId);
       const buttons = container.querySelectorAll(".tab-btn");
@@ -150,8 +163,8 @@
           buttons.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
 
-          const panels = Array.from(buttons).map((b) => document.getElementById(b.dataset.target));
-          panels.forEach((panel) => {
+          buttons.forEach((b) => {
+            const panel = document.getElementById(b.dataset.target);
             if (panel) panel.classList.toggle("active", panel.id === targetId);
           });
         });
@@ -161,6 +174,83 @@
     setupTabs("main-tabs");
     setupTabs("lop-tabs");
     setupTabs("dim-tabs");
+
+    // Hàm tạo danh sách file liên tiếp (giữ đúng thứ tự số)
+    function makeRange(start, end, ext) {
+      const arr = [];
+      for (let i = start; i <= end; i++) arr.push(`${i}.${ext}`);
+      return arr;
+    }
+
+    // Nếu muốn đặt tên ngày tháng riêng cho file nào, thêm vào đây (không cần dấu [ ])
+    // Ví dụ: "513.jpg": "20/11/2026"
+    const tenRieng = {
+      // "513.jpg": "20/11/2026"
+    };
+
+    // Danh sách ngoài: img/anhlop/ (đã xếp chuẩn theo số 420 -> 530)
+    const anhlopNgoai = [
+      ...makeRange(420, 421, "mp4"),
+      ...makeRange(422, 424, "jpg"),
+      ...makeRange(425, 438, "mp4"),
+      ...makeRange(439, 530, "jpg")
+    ];
+
+    // Danh sách trong thư mục con: img/anhlop/260207/ (đã xếp chuẩn theo số 532 -> 636)
+    const anhlop260207 = [
+      ...makeRange(532, 561, "mp4"),
+      ...makeRange(562, 636, "jpg")
+    ];
+
+    function renderMedia(folder, files, imgContainerId, videoContainerId) {
+      const imgBox = document.getElementById(imgContainerId);
+      const vidBox = document.getElementById(videoContainerId);
+
+      // Xếp chuẩn theo số tự nhiên
+      files.sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+      let imgCount = 0;
+      let vidCount = 0;
+
+      files.forEach((file) => {
+        const isVideo = file.toLowerCase().endsWith(".mp4");
+        const figure = document.createElement("figure");
+        figure.className = "item";
+
+        const caption = document.createElement("figcaption");
+        if (isVideo) {
+          vidCount++;
+          caption.textContent = tenRieng[file] || `${vidCount}`;
+
+          const video = document.createElement("video");
+          video.controls = true;
+          video.preload = "metadata";
+          const source = document.createElement("source");
+          source.src = folder + file;
+          source.type = "video/mp4";
+          video.appendChild(source);
+
+          figure.appendChild(video);
+          figure.appendChild(caption);
+          vidBox.appendChild(figure);
+        } else {
+          imgCount++;
+          caption.textContent = tenRieng[file] || `${imgCount}`;
+
+          const img = document.createElement("img");
+          img.src = folder + file;
+          img.alt = caption.textContent;
+          img.loading = "lazy";
+
+          figure.appendChild(img);
+          figure.appendChild(caption);
+          imgBox.appendChild(figure);
+        }
+      });
+    }
+
+    renderMedia("img/anhlop/", anhlopNgoai, "grid-lop-anh", "grid-lop-video");
+    renderMedia("img/anhlop/260207/", anhlop260207, "grid-260207-anh", "grid-260207-video");
   </script>
 </body>
 </html>
