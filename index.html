@@ -7,8 +7,8 @@
   <style>
     :root {
       --bg: #0f1115;
-      --surface: rgba(20, 23, 30, 0.86);
-      --surface-soft: rgba(30, 34, 44, 0.85);
+      --surface: rgba(20, 23, 30, 0.88);
+      --surface-soft: rgba(30, 34, 44, 0.88);
       --border: rgba(255, 255, 255, 0.14);
       --text: #f5f7fa;
       --muted: #c2c8d4;
@@ -25,7 +25,6 @@
       overflow-x: hidden;
     }
 
-    /* Ảnh nền chìm toàn trang */
     .bg-layer {
       position: fixed;
       inset: 0;
@@ -48,9 +47,8 @@
       padding: 28px 20px 64px;
     }
 
-    /* Màn chào đầu trang */
     .hero {
-      min-height: 56vh;
+      min-height: 52vh;
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -81,7 +79,6 @@
       backdrop-filter: blur(8px);
     }
 
-    /* 2 ô banner ngang kiểu ảnh mẫu */
     .banner-pair {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -119,10 +116,9 @@
       background: linear-gradient(180deg, rgba(0,0,0,0.22), rgba(0,0,0,0.62));
     }
     .banner-box span {
-      position: relative;
-      z-index: 2;
       position: absolute;
       inset: 0;
+      z-index: 2;
       display: grid;
       place-items: center;
       color: #fff;
@@ -145,7 +141,7 @@
       box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.45), 0 20px 44px rgba(0, 0, 0, 0.65);
     }
 
-    /* Khu nội dung sau khi bấm 1 trong 2 ô */
+    /* Mặc định ẩn hoàn toàn khung nội dung khi mới vào web */
     .content-shell {
       margin-top: 26px;
       padding: 20px;
@@ -154,6 +150,10 @@
       border: 1px solid var(--border);
       backdrop-filter: blur(12px);
     }
+    .content-shell.hidden {
+      display: none;
+    }
+
     .content-top {
       display: flex;
       flex-wrap: wrap;
@@ -242,16 +242,14 @@
   <div class="bg-overlay" aria-hidden="true"></div>
 
   <div class="wrap">
-    <!-- Mở web thấy ảnh nền chìm + tiêu đề, kéo xuống là 2 ô -->
     <header class="hero">
       <h1>Sở thú 12a1</h1>
       <p>Kéo xuống để chọn kho ảnh lớp hoặc ảnh dìm</p>
       <a class="scroll-hint" href="#chon-muc">↓ Xuống 2 mục</a>
     </header>
 
-    <!-- 2 ô banner: box1 = Ảnh lớp, box2 = Ảnh dìm -->
     <section class="banner-pair" id="chon-muc" aria-label="Chọn mục">
-      <button type="button" class="banner-box active" data-target="lop" id="btn-lop">
+      <button type="button" class="banner-box" data-target="lop" id="btn-lop">
         <img src="img/box1.jpg" alt="Ảnh lớp">
         <span>Ảnh lớp</span>
       </button>
@@ -262,15 +260,14 @@
       </button>
     </section>
 
-    <!-- Nội dung bên trong sau khi bấm -->
-    <main class="content-shell" id="noi-dung">
+    <main class="content-shell hidden" id="noi-dung">
       <div class="content-top">
         <strong id="section-title">Ảnh lớp</strong>
         <button type="button" class="back-btn" id="back-top">↑ Lên đầu trang</button>
       </div>
 
       <!-- MỤC 1: ẢNH LỚP -->
-      <section class="panel active" id="lop">
+      <section class="panel" id="lop">
         <div class="tabs" id="lop-tabs">
           <button class="tab-btn active" data-target="lop-anh">Ảnh</button>
           <button class="tab-btn" data-target="lop-video">Video</button>
@@ -333,18 +330,28 @@
   </div>
 
   <script>
-    // Chuyển giữa 2 ô banner chính
     const bannerButtons = document.querySelectorAll(".banner-box");
     const sectionTitle = document.getElementById("section-title");
     const contentShell = document.getElementById("noi-dung");
+    let currentSection = null;
 
     bannerButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const targetId = btn.dataset.target;
 
+        // Bấm lại đúng ô đang mở thì thu gọn luôn
+        if (currentSection === targetId && !contentShell.classList.contains("hidden")) {
+          contentShell.classList.add("hidden");
+          bannerButtons.forEach((b) => b.classList.remove("active"));
+          currentSection = null;
+          return;
+        }
+
+        currentSection = targetId;
         bannerButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
 
+        contentShell.classList.remove("hidden");
         document.getElementById("lop").classList.toggle("active", targetId === "lop");
         document.getElementById("anhdim").classList.toggle("active", targetId === "anhdim");
         sectionTitle.textContent = targetId === "lop" ? "Ảnh lớp" : "Ảnh dìm";
@@ -354,10 +361,12 @@
     });
 
     document.getElementById("back-top").addEventListener("click", () => {
+      contentShell.classList.add("hidden");
+      bannerButtons.forEach((b) => b.classList.remove("active"));
+      currentSection = null;
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    // Chuyển tab con
     function setupTabs(tabsId) {
       const container = document.getElementById(tabsId);
       const buttons = container.querySelectorAll(".tab-btn");
@@ -389,24 +398,17 @@
       return arr;
     }
 
-    // Đặt tên ngày tháng riêng nếu cần (không cần ngoặc vuông)
     const tenRieng = {
       // "513.jpg": "20/11/2026"
     };
 
-    // Ảnh ngoài: img/anhlop/
     const anhlopAnhNgoai = [
       ...makeRange(422, 424, "jpg"),
       ...makeRange(439, 530, "jpg")
     ];
 
-    // Video ngoài: img/anhlop/video/ (đã bỏ 420, 421, 425, 426, 427)
     const anhlopVideoNgoai = makeRange(428, 438, "mp4");
-
-    // Ảnh 260207: img/anhlop/260207/
     const anh260207 = makeRange(562, 636, "jpg");
-
-    // Video 260207: img/anhlop/video/
     const video260207 = makeRange(532, 561, "mp4");
 
     function renderImages(folder, files, containerId) {
