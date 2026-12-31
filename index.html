@@ -388,36 +388,23 @@
         </div>
 
         <div class="panel active" id="dim-khangkhoi">
-          <div class="grid">
-            <figure class="item">
-              <img src="img/anhdim/khangkhoi/1.jpg" alt="Khang khôi 1" loading="lazy">
-              <figcaption>1</figcaption>
-            </figure>
-          </div>
+          <div class="grid" id="grid-dim-khangkhoi"></div>
         </div>
 
         <div class="panel" id="dim-khanh">
-          <div class="grid">
-            <figure class="item">
-              <img src="img/anhdim/khanh/1.jpg" alt="Khánh 1" loading="lazy">
-              <figcaption>1</figcaption>
-            </figure>
-          </div>
+          <div class="grid" id="grid-dim-khanh"></div>
         </div>
 
         <div class="panel" id="dim-atuanmimi">
-          <div class="grid">
-            <figure class="item">
-              <img src="img/anhdim/atuanmimi/1.jpg" alt="Atuan Mimi 1" loading="lazy">
-              <figcaption>1</figcaption>
-            </figure>
-          </div>
+          <div class="grid" id="grid-dim-atuanmimi"></div>
         </div>
       </section>
     </main>
   </div>
 
   <script>
+    const CLOUD_NAME = "airifuyuki";
+
     const bannerButtons = document.querySelectorAll(".banner-box");
     const sectionTitle = document.getElementById("section-title");
     const contentShell = document.getElementById("noi-dung");
@@ -485,21 +472,44 @@
       return arr;
     }
 
-    function fileNameOnly(path) {
-      return path.split("/").pop();
+    function fileNameOnly(item) {
+      const raw = typeof item === "string" ? item : (item.src || item.id || "");
+      const clean = raw.split("?")[0].split("#")[0];
+      return decodeURIComponent(clean.split("/").pop());
     }
 
     function sortByNumber(files) {
       return [...files].sort((a, b) => {
         const na = parseInt(fileNameOnly(a).match(/\d+/)?.[0] ?? "999999", 10);
         const nb = parseInt(fileNameOnly(b).match(/\d+/)?.[0] ?? "999999", 10);
-        return na - nb || a.localeCompare(b, "vi", { numeric: true });
+        return na - nb || fileNameOnly(a).localeCompare(fileNameOnly(b), "vi", { numeric: true });
       });
     }
+
+    // Map public_id / version riêng cho từng file nếu không nằm ở root
+    // Ví dụ: "9.mp4": { id: "9.mp4", version: "v1798734021" }
+    const cloudinaryOverrides = {
+      "9.mp4": { id: "9.mp4", version: "v1798734021" }
+    };
 
     const tenRieng = {
       // "513.jpg": "20/11/2026"
     };
+
+    function buildCloudinaryUrl(type, item, folder = "") {
+      if (typeof item === "object" && item.url) return item.url;
+
+      const raw = typeof item === "string" ? item : (item.id || item.src || "");
+      if (/^https?:\/\//i.test(raw)) return raw;
+
+      const override = cloudinaryOverrides[raw] || {};
+      const publicId = (typeof item === "object" && item.id) || override.id || (folder + raw);
+      const version = (typeof item === "object" && item.version) || override.version || "";
+      const transforms = type === "video" ? "f_auto,q_auto" : "f_auto,q_auto";
+      const versionSegment = version ? `${version.startsWith("v") ? version : `v${version}`}/` : "";
+
+      return `https://res.cloudinary.com/${CLOUD_NAME}/${type}/upload/${transforms}/${versionSegment}${encodeURI(publicId)}`;
+    }
 
     const anhlopAnhNgoai = sortByNumber([
       ...makeRange(16, 83, "JPG"),
@@ -509,8 +519,8 @@
     ]);
 
     const anhlopVideoLe = sortByNumber([
-      ...makeRange(1, 15, "mp4").map((f) => `img/anhlop/${f}`),
-      ...makeRange(428, 438, "mp4").map((f) => `img/anhlop/video/${f}`)
+      ...makeRange(1, 15, "mp4"),
+      ...makeRange(428, 438, "mp4")
     ]);
 
     const anh260207 = makeRange(562, 636, "jpg");
@@ -519,36 +529,36 @@
     const albumsLop = [
       {
         key: "260207",
-        folder: "img/anhlop/260207/",
-        videoFolder: "img/anhlop/video/",
+        folder: "",
+        videoFolder: "",
         anh: anh260207,
         video: video260207
       },
       {
         key: "261012",
-        folder: "img/anhlop/261012/",
-        videoFolder: "img/anhlop/261012/",
+        folder: "",
+        videoFolder: "",
         anh: [],
         video: ["135.mp4", "136.mp4"]
       },
       {
         key: "261016",
-        folder: "img/anhlop/261016/",
-        videoFolder: "img/anhlop/261016/",
+        folder: "",
+        videoFolder: "",
         anh: makeRange(137, 145, "jpg"),
         video: ["146.mp4", "147.mp4"]
       },
       {
         key: "261020",
-        folder: "img/anhlop/261020/",
-        videoFolder: "img/anhlop/261020/",
+        folder: "",
+        videoFolder: "",
         anh: makeRange(148, 155, "jpg"),
         video: ["156.mp4", "157.mp4", "158.mp4"]
       },
       {
         key: "261022",
-        folder: "img/anhlop/261022/",
-        videoFolder: "img/anhlop/261022/",
+        folder: "",
+        videoFolder: "",
         anh: [
           ...makeRange(159, 180, "jpg"),
           ...makeRange(188, 195, "jpg"),
@@ -563,22 +573,22 @@
       },
       {
         key: "261102",
-        folder: "img/anhlop/261102/",
-        videoFolder: "img/anhlop/261102/",
+        folder: "",
+        videoFolder: "",
         anh: makeRange(207, 210, "jpg"),
         video: []
       },
       {
         key: "261119",
-        folder: "img/anhlop/261119/",
-        videoFolder: "img/anhlop/261119/",
+        folder: "",
+        videoFolder: "",
         anh: makeRange(215, 222, "jpg"),
         video: ["223.mp4", "224.mp4", "225.mp4"]
       },
       {
         key: "261121",
-        folder: "img/anhlop/261121/",
-        videoFolder: "img/anhlop/261121/",
+        folder: "",
+        videoFolder: "",
         anh: [
           ...makeRange(227, 255, "jpg"),
           ...makeRange(257, 267, "jpg"),
@@ -592,8 +602,8 @@
       },
       {
         key: "261126",
-        folder: "img/anhlop/261126/",
-        videoFolder: "img/anhlop/261126/",
+        folder: "",
+        videoFolder: "",
         anh: [
           ...makeRange(113, 118, "jpg"),
           ...makeRange(120, 132, "jpg")
@@ -610,12 +620,18 @@
       },
       {
         key: "261120",
-        folder: "img/anhlop/261120 Văn nghệ/",
-        videoFolder: "img/anhlop/261120 Văn nghệ/",
+        folder: "",
+        videoFolder: "",
         anh: [],
         video: []
       }
     ];
+
+    const anhDim = {
+      khangkhoi: ["1.jpg"],
+      khanh: ["1.jpg"],
+      atuanmimi: ["1.jpg"]
+    };
 
     function renderImages(folder, files, containerId) {
       const box = document.getElementById(containerId);
@@ -632,7 +648,7 @@
         caption.textContent = tenRieng[name] || `${idx + 1}`;
 
         const img = document.createElement("img");
-        img.src = file.includes("/") ? file : folder + file;
+        img.src = buildCloudinaryUrl("image", file, folder);
         img.alt = caption.textContent;
         img.loading = "lazy";
 
@@ -661,7 +677,7 @@
         video.controls = true;
         video.preload = "metadata";
         video.playsInline = true;
-        video.src = file.includes("/") ? file : folder + file;
+        video.src = buildCloudinaryUrl("video", file, folder);
 
         video.addEventListener("error", () => {
           caption.textContent = `${label} - lỗi tải`;
@@ -673,13 +689,17 @@
       });
     }
 
-    renderImages("img/anhlop/", anhlopAnhNgoai, "grid-lop-anh");
+    renderImages("", anhlopAnhNgoai, "grid-lop-anh");
     renderVideos("", anhlopVideoLe, "grid-lop-video");
 
     albumsLop.forEach((a) => {
       renderImages(a.folder, a.anh, `grid-${a.key}-anh`);
       renderVideos(a.videoFolder, a.video, `grid-${a.key}-video`);
     });
+
+    renderImages("", anhDim.khangkhoi, "grid-dim-khangkhoi");
+    renderImages("", anhDim.khanh, "grid-dim-khanh");
+    renderImages("", anhDim.atuanmimi, "grid-dim-atuanmimi");
   </script>
 </body>
 </html>
