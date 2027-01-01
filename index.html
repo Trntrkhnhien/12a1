@@ -217,33 +217,8 @@
       display: block;
       filter: brightness(1.18) contrast(1.08) saturate(1.1);
     }
-    .banner-box::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(0, 0, 0, 0.02) 0%,
-        rgba(0, 0, 0, 0.16) 100%
-      );
-    }
     .banner-box span {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      display: grid;
-      place-items: center;
-      font-family: "Segoe UI", Arial, sans-serif;
-      color: #ffffff;
-      font-size: clamp(1.35rem, 2.6vw, 2rem);
-      font-weight: 800;
-      letter-spacing: 0.4px;
-      text-shadow:
-        -1.5px -1.5px 0 #111318,
-         1.5px -1.5px 0 #111318,
-        -1.5px  1.5px 0 #111318,
-         1.5px  1.5px 0 #111318,
-         0 4px 14px rgba(0, 0, 0, 0.85);
+      display: none;
     }
     .banner-box:hover { transform: translateY(-3px); }
     .banner-box.active { border-color: #fff; }
