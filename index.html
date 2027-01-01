@@ -65,6 +65,7 @@
       align-items: center;
       text-align: center;
       padding: 24px 12px;
+      position: relative
     }
 
     .curved-title-wrap {
@@ -251,14 +252,67 @@
       color: var(--muted);
       background: rgba(20, 23, 30, 0.96);
     }
+    .hero { position: relative; }
+
+    .hero-note {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 4;
+      width: clamp(118px, 16vw, 190px);
+      pointer-events: none;
+      display: grid;
+      place-items: center;
+    }
+    .hero-note img {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+    }
+    .hero-note span {
+      position: relative;
+      margin-top: -66%;
+      font-size: clamp(10.5px, 1.1vw, 14px);
+      font-weight: 800;
+      line-height: 1.2;
+      text-align: center;
+      color: #111318;
+    }
+
+    @media (max-width: 760px) {
+      .hero-note {
+        top: 8px;
+        left: 8px;
+        width: 98px;
+      }
+      .hero-note span {
+        margin-top: -68%;
+        font-size: 9.5px;
+      }
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
   </style>
 </head>
 <body>
   <div class="bg-layer" aria-hidden="true"></div>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
   <div class="bg-overlay" aria-hidden="true"></div>
 
   <div class="wrap">
     <header class="hero">
+      <div class="hero-note" aria-label="muốn tải ảnh? ib nnbt">
+        <img src="img/cloud-note.png" alt="">
+        <span>Muốn tải ảnh?<br>ib Nnbt</span>
+      </div>
       <div class="curved-title-wrap">
         <svg class="curved-title-svg" viewBox="0 0 960 220" role="img" aria-label="Sở thú 12A1">
           <defs>
@@ -1476,6 +1530,54 @@ const EXTRA_DATA = {
       ...DIM_ORDER.filter((k) => k in API_DATA),
       ...allKeys.filter((k) => k.startsWith("10A1 dìm") && !DIM_ORDER.includes(k))
     ];
+    (() => {
+      const canvas = document.getElementById("snow-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+      let w = 0, h = 0;
+      const count = window.innerWidth < 760 ? 26 : 52;
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      const flakes = Array.from({ length: count }, () => ({
+        x: Math.random() * window.innerWidth,
+        y: Math.random() * window.innerHeight,
+        r: 1.2 + Math.random() * 2.2,
+        vy: 0.45 + Math.random() * 0.9,
+        vx: -0.25 + Math.random() * 0.5,
+        a: 0.25 + Math.random() * 0.42
+      }));
+
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        for (const f of flakes) {
+          f.x += f.vx;
+          f.y += f.vy;
+          if (f.y > h + 8) { f.y = -8; f.x = Math.random() * w; }
+          if (f.x > w + 8) f.x = -8;
+          if (f.x < -8) f.x = w + 8;
+
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(tick);
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+      tick();
+    })();
     renderSection(lopKeys, API_DATA, "lop-tabs", "lop-panels", "lop");
     renderSection(dimKeys, API_DATA, "dim-tabs", "dim-panels", "dim");
   </script>
