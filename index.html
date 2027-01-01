@@ -82,7 +82,7 @@
       top: 10px;
       left: 10px;
       z-index: 4;
-      width: clamp(190px, 26vw, 330px);
+      width: clamp(145px, 19vw, 240px);
       pointer-events: none;
     }
     .hero-note img {
@@ -97,7 +97,7 @@
       max-width: 960px;
       margin: 0 auto;
       padding: 0 8px;
-      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55));
+      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.6));
     }
     .curved-title-svg {
       width: 100%;
@@ -121,40 +121,44 @@
       font-size: 92px;
       font-weight: 900;
       letter-spacing: 3px;
-      fill: #1d70ff;
-      stroke: #1d70ff;
-      stroke-width: 11px;
+      fill: #111318;
+      stroke: #111318;
+      stroke-width: 12px;
       stroke-linejoin: round;
       paint-order: stroke fill;
-      transform: translate(0px, 14px);
+      transform: translate(0px, 15px);
     }
 
     @media (max-width: 760px) {
       .wrap {
-        padding-top: 10px;
+        padding-top: 14px;
       }
       .hero {
         min-height: auto;
         justify-content: flex-start;
-        padding: 4px 4px 12px;
+        padding: 12px 4px 12px;
       }
       .curved-title-wrap {
         order: 1;
         max-width: 100%;
         padding: 0;
+        margin-top: 12px;
       }
       .curved-title-text,
       .curved-title-shadow {
-        font-size: 108px;
+        font-size: 116px;
         letter-spacing: 2px;
         stroke-width: 12px;
       }
       .curved-title-shadow {
-        transform: translate(0px, 16px);
+        fill: #111318;
+        stroke: #111318;
+        stroke-width: 14px;
+        transform: translate(0px, 18px);
       }
       .hero p {
         order: 2;
-        margin: 14px 0 12px;
+        margin: 18px 0 12px;
       }
       .scroll-hint {
         order: 3;
