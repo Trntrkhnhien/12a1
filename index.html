@@ -280,15 +280,47 @@
       color: #111318;
     }
 
+.hero-note {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      z-index: 4;
+      width: clamp(168px, 24vw, 290px);
+      pointer-events: none;
+      display: grid;
+    }
+    .hero-note img {
+      grid-area: 1 / 1;
+      width: 100%;
+      height: auto;
+      display: block;
+      /* Làm sáng & kéo nền mây về trắng rõ */
+      filter: brightness(1.85) contrast(1.25) drop-shadow(0 8px 18px rgba(0, 0, 0, 0.35));
+    }
+    .hero-note span {
+      grid-area: 1 / 1;
+      align-self: center;
+      justify-self: center;
+      /* Nhích lên & hơi sang trái để khớp bụng mây to, tránh 2 mây nhỏ dưới */
+      transform: translate(-4%, -18%);
+      max-width: 72%;
+      font-size: clamp(13px, 1.45vw, 20px);
+      font-weight: 800;
+      line-height: 1.18;
+      text-align: center;
+      color: #111318;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
     @media (max-width: 760px) {
       .hero-note {
         top: 8px;
         left: 8px;
-        width: 98px;
+        width: 142px;
       }
       .hero-note span {
-        margin-top: -68%;
-        font-size: 9.5px;
+        transform: translate(-4%, -18%);
+        font-size: 12px;
       }
     }
 
