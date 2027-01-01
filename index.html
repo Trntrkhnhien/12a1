@@ -267,12 +267,12 @@
 
     <section class="banner-pair" id="chon-muc" aria-label="Chọn mục">
       <button type="button" class="banner-box" data-target="lop" id="btn-lop">
-        <img src="img/box1.jpg" alt="Ảnh lớp">
+        <img src="img/box1.jpg" alt="Ảnh lớp" onerror="this.style.display='none'">
         <span>Ảnh lớp</span>
       </button>
 
       <button type="button" class="banner-box" data-target="anhdim" id="btn-anhdim">
-        <img src="img/box2.jpg" alt="Ảnh dìm">
+        <img src="img/box2.jpg" alt="Ảnh dìm" onerror="this.style.display='none'">
         <span>Ảnh dìm</span>
       </button>
     </section>
@@ -296,9 +296,811 @@
   </div>
 
   <script>
-    const CLOUD_NAME = "airifuyuki";
+    const API_DATA = {
+      "10a1": [
+        {"ten":"1","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798733675/1.mp4"},
+        {"ten":"2","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798733727/2.mp4"},
+        {"ten":"3","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798733740/3.mp4"},
+        {"ten":"4","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798733765/4.mp4"},
+        {"ten":"5","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798733846/5.mp4"},
+        {"ten":"6","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798733953/6.mp4"},
+        {"ten":"7","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798733966/7.mp4"},
+        {"ten":"8","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734016/8.mp4"},
+        {"ten":"9","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734021/9.mp4"},
+        {"ten":"10","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798733682/10.mp4"},
+        {"ten":"11","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798733678/11.mp4"},
+        {"ten":"12","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798733681/12.mp4"},
+        {"ten":"13","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798733683/13.mp4"},
+        {"ten":"14","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798733690/14.mp4"},
+        {"ten":"15","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798733684/15.mp4"},
+        {"ten":"16","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775623/16.jpg"},
+        {"ten":"17","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775627/17.jpg"},
+        {"ten":"18","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775630/18.jpg"},
+        {"ten":"19","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798733727/19.jpg"},
+        {"ten":"20","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775636/20.jpg"},
+        {"ten":"21","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775640/21.jpg"},
+        {"ten":"22","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775642/22.jpg"},
+        {"ten":"23","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775645/23.jpg"},
+        {"ten":"24","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775648/24.jpg"},
+        {"ten":"25","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775652/25.jpg"},
+        {"ten":"26","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798733736/26.jpg"},
+        {"ten":"27","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798733737/27.jpg"},
+        {"ten":"28","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775657/28.jpg"},
+        {"ten":"29","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798733739/29.jpg"},
+        {"ten":"30","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775659/30.jpg"},
+        {"ten":"31","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775661/31.jpg"},
+        {"ten":"32","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775662/32.jpg"},
+        {"ten":"33","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775663/33.jpg"},
+        {"ten":"34","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775665/34.jpg"},
+        {"ten":"35","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775666/35.jpg"},
+        {"ten":"36","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775667/36.jpg"},
+        {"ten":"37","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775668/37.jpg"},
+        {"ten":"38","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775670/38.jpg"},
+        {"ten":"39","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775671/39.jpg"},
+        {"ten":"40","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775672/40.jpg"},
+        {"ten":"41","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775674/41.jpg"},
+        {"ten":"42","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775675/42.jpg"},
+        {"ten":"43","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775678/43.jpg"},
+        {"ten":"44","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775679/44.jpg"},
+        {"ten":"45","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775680/45.jpg"},
+        {"ten":"46","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775682/46.jpg"},
+        {"ten":"47","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775684/47.jpg"},
+        {"ten":"48","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775686/48.jpg"},
+        {"ten":"49","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798733846/49.jpg"},
+        {"ten":"50","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798733847/50.jpg"},
+        {"ten":"51","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775697/51.jpg"},
+        {"ten":"52","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775701/52.jpg"},
+        {"ten":"53","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775702/53.jpg"},
+        {"ten":"54","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775704/54.jpg"},
+        {"ten":"55","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775705/55.jpg"},
+        {"ten":"56","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775707/56.jpg"},
+        {"ten":"57","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775708/57.jpg"},
+        {"ten":"58","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775710/58.jpg"},
+        {"ten":"59","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775711/59.jpg"},
+        {"ten":"60","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775713/60.jpg"},
+        {"ten":"61","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775715/61.jpg"},
+        {"ten":"62","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775716/62.jpg"},
+        {"ten":"63","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775718/63.jpg"},
+        {"ten":"64","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775722/64.jpg"},
+        {"ten":"65","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775723/65.jpg"},
+        {"ten":"66","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775724/66.jpg"},
+        {"ten":"67","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775726/67.jpg"},
+        {"ten":"68","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775728/68.jpg"},
+        {"ten":"69","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775729/69.jpg"},
+        {"ten":"70","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775731/70.jpg"},
+        {"ten":"71","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775732/71.jpg"},
+        {"ten":"72","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775734/72.jpg"},
+        {"ten":"73","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775735/73.jpg"},
+        {"ten":"74","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775737/74.jpg"},
+        {"ten":"75","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775739/75.jpg"},
+        {"ten":"76","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734000/76.jpg"},
+        {"ten":"77","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775744/77.jpg"},
+        {"ten":"78","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775745/78.jpg"},
+        {"ten":"79","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775747/79.jpg"},
+        {"ten":"80","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775748/80.jpg"},
+        {"ten":"81","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734018/81.jpg"},
+        {"ten":"82","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734019/82.jpg"},
+        {"ten":"83","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775753/83.jpg"},
+        {"ten":"84","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775754/84.jpg"},
+        {"ten":"85","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775755/85.jpg"},
+        {"ten":"86","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775757/86.jpg"},
+        {"ten":"87","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775759/87.jpg"},
+        {"ten":"88","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775761/88.jpg"},
+        {"ten":"89","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775762/89.jpg"},
+        {"ten":"90","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775764/90.jpg"},
+        {"ten":"91","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775766/91.jpg"},
+        {"ten":"92","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775767/92.jpg"},
+        {"ten":"93","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775768/93.jpg"},
+        {"ten":"94","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775769/94.jpg"},
+        {"ten":"95","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775771/95.jpg"},
+        {"ten":"96","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775772/96.jpg"},
+        {"ten":"97","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775773/97.jpg"},
+        {"ten":"98","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775775/98.jpg"},
+        {"ten":"99","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775777/99.jpg"},
+        {"ten":"100","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775778/100.jpg"},
+        {"ten":"101","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775780/101.jpg"},
+        {"ten":"102","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775781/102.jpg"},
+        {"ten":"103","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775783/103.jpg"},
+        {"ten":"104","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775785/104.jpg"},
+        {"ten":"105","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775786/105.jpg"},
+        {"ten":"106","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775788/106.jpg"},
+        {"ten":"107","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775789/107.jpg"},
+        {"ten":"260525","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734142/260525.mp4"}
+      ],
+      "10a1/[261012]": [
+        {"ten":"135","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775791/135.mp4"},
+        {"ten":"136","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775797/136.mp4"}
+      ],
+      "10a1/[261016]": [
+        {"ten":"137","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775794/137.jpg"},
+        {"ten":"138","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775795/138.jpg"},
+        {"ten":"139","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775796/139.jpg"},
+        {"ten":"140","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775798/140.jpg"},
+        {"ten":"141","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775804/141.jpg"},
+        {"ten":"142","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775806/142.jpg"},
+        {"ten":"143","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775807/143.jpg"},
+        {"ten":"144","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775809/144.jpg"},
+        {"ten":"145","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775810/145.jpg"},
+        {"ten":"146","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775812/146.mp4"},
+        {"ten":"147","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775814/147.mp4"}
+      ],
+      "10a1/[261020]": [
+        {"ten":"148","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775300/148.jpg"},
+        {"ten":"149","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775301/149.jpg"},
+        {"ten":"150","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775302/150.jpg"},
+        {"ten":"151","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775302/151.jpg"},
+        {"ten":"152","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775304/152.jpg"},
+        {"ten":"153","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775305/153.jpg"},
+        {"ten":"154","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775307/154.jpg"},
+        {"ten":"155","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775308/155.jpg"},
+        {"ten":"156","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734177/156.mp4"},
+        {"ten":"157","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734186/157.mp4"},
+        {"ten":"158","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734188/158.mp4"}
+      ],
+      "10a1/[261022]": [
+        {"ten":"159","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775313/159.jpg"},
+        {"ten":"160","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775315/160.jpg"},
+        {"ten":"161","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775317/161.jpg"},
+        {"ten":"162","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775318/162.jpg"},
+        {"ten":"163","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775320/163.jpg"},
+        {"ten":"164","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775322/164.jpg"},
+        {"ten":"165","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775323/165.jpg"},
+        {"ten":"166","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775325/166.jpg"},
+        {"ten":"167","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775327/167.jpg"},
+        {"ten":"168","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775329/168.jpg"},
+        {"ten":"169","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775330/169.jpg"},
+        {"ten":"170","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775332/170.jpg"},
+        {"ten":"171","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775334/171.jpg"},
+        {"ten":"172","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775336/172.jpg"},
+        {"ten":"173","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775337/173.jpg"},
+        {"ten":"174","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775339/174.jpg"},
+        {"ten":"175","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775341/175.jpg"},
+        {"ten":"176","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775342/176.jpg"},
+        {"ten":"177","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775344/177.jpg"},
+        {"ten":"178","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775345/178.jpg"},
+        {"ten":"179","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775348/179.jpg"},
+        {"ten":"180","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775349/180.jpg"},
+        {"ten":"181","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775351/181.mp4"},
+        {"ten":"182","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775352/182.mp4"},
+        {"ten":"183","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775354/183.mp4"},
+        {"ten":"184","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775356/184.mp4"},
+        {"ten":"185","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775357/185.mp4"},
+        {"ten":"186","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775359/186.mp4"},
+        {"ten":"187","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775363/187.mp4"},
+        {"ten":"188","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775363/188.jpg"},
+        {"ten":"189","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775364/189.jpg"},
+        {"ten":"190","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775365/190.jpg"},
+        {"ten":"191","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775367/191.jpg"},
+        {"ten":"192","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775369/192.jpg"},
+        {"ten":"193","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775370/193.jpg"},
+        {"ten":"194","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775372/194.jpg"},
+        {"ten":"195","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775374/195.jpg"},
+        {"ten":"196","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775375/196.mp4"},
+        {"ten":"197","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775377/197.mp4"},
+        {"ten":"198","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775378/198.jpg"},
+        {"ten":"199","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775380/199.jpg"},
+        {"ten":"200","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775382/200.jpg"},
+        {"ten":"201","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775383/201.jpg"},
+        {"ten":"202","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775385/202.jpg"},
+        {"ten":"203","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775387/203.jpg"},
+        {"ten":"204","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775388/204.jpg"},
+        {"ten":"205","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775390/205.jpg"},
+        {"ten":"206","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775392/206.mp4"}
+      ],
+      "10a1/[261102]": [
+        {"ten":"207","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775393/207.jpg"},
+        {"ten":"208","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775394/208.jpg"},
+        {"ten":"209","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775397/209.jpg"},
+        {"ten":"210","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775398/210.jpg"},
+        {"ten":"211","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775400/211.jpg"},
+        {"ten":"212","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775402/212.jpg"},
+        {"ten":"213","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775403/213.jpg"},
+        {"ten":"214","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775405/214.jpg"}
+      ],
+      "10a1/[261119]": [
+        {"ten":"215","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775406/215.jpg"},
+        {"ten":"216","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775408/216.jpg"},
+        {"ten":"217","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775411/217.jpg"},
+        {"ten":"218","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775412/218.jpg"},
+        {"ten":"219","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775414/219.jpg"},
+        {"ten":"220","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775416/220.jpg"},
+        {"ten":"221","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775417/221.jpg"},
+        {"ten":"222","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775419/222.jpg"},
+        {"ten":"223","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775420/223.mp4"},
+        {"ten":"224","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775431/224.mp4"}
+      ],
+      "10a1/Văn nghệ 201126": [
+        {"ten":"108","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775532/108.mp4"},
+        {"ten":"109","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775531/109.mp4"},
+        {"ten":"110","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775532/110.mp4"},
+        {"ten":"111","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775542/111.mp4"},
+        {"ten":"112","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775538/112.mp4"},
+        {"ten":"113","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775535/113.jpg"},
+        {"ten":"114","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775536/114.jpg"},
+        {"ten":"115","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775538/115.jpg"},
+        {"ten":"116","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775539/116.jpg"},
+        {"ten":"117","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775541/117.jpg"},
+        {"ten":"118","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775542/118.jpg"},
+        {"ten":"119","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775543/119.mp4"},
+        {"ten":"120","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775544/120.jpg"},
+        {"ten":"121","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775546/121.jpg"},
+        {"ten":"122","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775547/122.jpg"},
+        {"ten":"123","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775548/123.jpg"},
+        {"ten":"124","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775550/124.jpg"},
+        {"ten":"125","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775551/125.jpg"},
+        {"ten":"126","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775553/126.jpg"},
+        {"ten":"127","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775554/127.jpg"},
+        {"ten":"128","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775555/128.jpg"},
+        {"ten":"129","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775557/129.jpg"},
+        {"ten":"130","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775558/130.jpg"},
+        {"ten":"131","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775559/131.jpg"},
+        {"ten":"132","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775560/132.jpg"},
+        {"ten":"133","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775565/133.mp4"},
+        {"ten":"134","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775572/134.mp4"},
+        {"ten":"Hát_20.11.26_1","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775565/H%C3%A1t_20.11.26_1.mp4"},
+        {"ten":"Hát_20.11.26_2","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775566/H%C3%A1t_20.11.26_2.mp4"},
+        {"ten":"Hát_20.11.26_3","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775568/H%C3%A1t_20.11.26_3.mp4"}
+      ],
+      "10a1/[261121] Đi suối Mơ": [
+        {"ten":"226","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775428/226.mp4"},
+        {"ten":"227","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775425/227.jpg"},
+        {"ten":"228","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775427/228.jpg"},
+        {"ten":"229","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775429/229.jpg"},
+        {"ten":"230","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775430/230.jpg"},
+        {"ten":"231","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775431/231.jpg"},
+        {"ten":"232","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775433/232.jpg"},
+        {"ten":"233","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775435/233.jpg"},
+        {"ten":"234","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775436/234.jpg"},
+        {"ten":"235","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775438/235.jpg"},
+        {"ten":"236","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775440/236.jpg"},
+        {"ten":"237","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775441/237.jpg"},
+        {"ten":"238","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775443/238.jpg"},
+        {"ten":"239","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775445/239.jpg"},
+        {"ten":"240","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775446/240.jpg"},
+        {"ten":"241","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775448/241.jpg"},
+        {"ten":"242","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775450/242.jpg"},
+        {"ten":"243","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775451/243.jpg"},
+        {"ten":"244","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775453/244.jpg"},
+        {"ten":"245","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775455/245.jpg"},
+        {"ten":"246","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775456/246.jpg"},
+        {"ten":"247","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775458/247.jpg"},
+        {"ten":"248","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775459/248.jpg"},
+        {"ten":"249","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775461/249.jpg"},
+        {"ten":"250","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775463/250.jpg"},
+        {"ten":"251","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775465/251.jpg"},
+        {"ten":"252","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775466/252.jpg"},
+        {"ten":"253","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775468/253.jpg"},
+        {"ten":"254","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775469/254.jpg"},
+        {"ten":"255","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775471/255.jpg"},
+        {"ten":"256","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775473/256.mp4"},
+        {"ten":"257","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775475/257.jpg"},
+        {"ten":"258","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775476/258.jpg"},
+        {"ten":"259","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775478/259.jpg"},
+        {"ten":"260","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775479/260.jpg"},
+        {"ten":"261","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775481/261.jpg"},
+        {"ten":"262","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775483/262.jpg"},
+        {"ten":"263","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775485/263.jpg"},
+        {"ten":"264","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775486/264.jpg"},
+        {"ten":"265","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775488/265.jpg"},
+        {"ten":"266","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775490/266.jpg"},
+        {"ten":"267","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775492/267.jpg"},
+        {"ten":"268","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775494/268.mp4"},
+        {"ten":"269","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775495/269.mp4"},
+        {"ten":"270","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775496/270.mp4"},
+        {"ten":"271","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775498/271.mp4"},
+        {"ten":"272","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798775499/272.mp4"},
+        {"ten":"273","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775500/273.jpg"},
+        {"ten":"274","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775503/274.jpg"},
+        {"ten":"275","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775504/275.jpg"},
+        {"ten":"276","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775506/276.jpg"},
+        {"ten":"277","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775507/277.jpg"},
+        {"ten":"278","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775509/278.jpg"},
+        {"ten":"279","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775511/279.jpg"},
+        {"ten":"280","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775513/280.jpg"},
+        {"ten":"281","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775515/281.jpg"},
+        {"ten":"282","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775522/282.jpg"},
+        {"ten":"283","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798775523/283.jpg"}
+      ],
+      "10A1 dìm": [
+        {"ten":"1","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734450/1.jpg"},
+        {"ten":"2","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734457/2.jpg"},
+        {"ten":"3","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734458/3.png"},
+        {"ten":"4","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734459/4.jpg"},
+        {"ten":"6","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734460/6.jpg"},
+        {"ten":"7","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734462/7.png"},
+        {"ten":"8","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734462/8.png"},
+        {"ten":"9","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734463/9.png"},
+        {"ten":"10","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734452/10.jpg"},
+        {"ten":"11","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734453/11.jpg"},
+        {"ten":"12","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734454/12.jpg"},
+        {"ten":"13","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734455/13.jpg"},
+        {"ten":"14","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734456/14.jpg"},
+        {"ten":"250329","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735215/250329.mp4"},
+        {"ten":"250523_1","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735223/250523_1.mp4"},
+        {"ten":"250523_2","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735218/250523_2.mp4"},
+        {"ten":"251023","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735218/251023.mp4"},
+        {"ten":"261119","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735220/261119.mp4"}
+      ],
+      "10A1 dìm/Atuan Mimi": [
+        {"ten":"15","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734465/15.jpg"},
+        {"ten":"19","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734469/19.mp4"},
+        {"ten":"26","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734477/26.mov"},
+        {"ten":"27","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734478/27.mp4"},
+        {"ten":"29","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734480/29.mp4"}
+      ],
+      "10A1 dìm/Ban tru": [
+        {"ten":"49","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734503/49.mp4"},
+        {"ten":"50","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734504/50.mp4"}
+      ],
+      "10A1 dìm/Haiha": [
+        {"ten":"76","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734543/76.mp4"},
+        {"ten":"81","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734549/81.mp4"},
+        {"ten":"82","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734550/82.mp4"},
+        {"ten":"83","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734551/83.mp4"},
+        {"ten":"84","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734552/84.mp4"},
+        {"ten":"85","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734553/85.mp4"},
+        {"ten":"86","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734555/86.mp4"}
+      ],
+      "10A1 dìm/Khang Khoi": [
+        {"ten":"108","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734568/108.jpg"},
+        {"ten":"109","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734569/109.jpg"},
+        {"ten":"110","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734570/110.jpg"},
+        {"ten":"111","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734571/111.jpg"},
+        {"ten":"112","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734572/112.jpg"},
+        {"ten":"119","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734580/119.jpg"},
+        {"ten":"129","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734591/129.mp4"},
+        {"ten":"133","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734595/133.jpg"},
+        {"ten":"134","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734596/134.jpg"},
+        {"ten":"135","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734597/135.jpg"},
+        {"ten":"136","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734598/136.jpg"},
+        {"ten":"146","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734608/146.jpg"},
+        {"ten":"147","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734609/147.jpg"},
+        {"ten":"156","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734620/156.png"},
+        {"ten":"157","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734621/157.png"},
+        {"ten":"158","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734677/158.png"}
+      ],
+      "10A1 dìm/Khanh": [
+        {"ten":"181","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734701/181.png"},
+        {"ten":"182","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734701/182.jpg"},
+        {"ten":"183","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734703/183.jpg"},
+        {"ten":"184","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734704/184.jpg"},
+        {"ten":"185","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734705/185.jpg"},
+        {"ten":"186","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734706/186.jpg"},
+        {"ten":"187","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734707/187.jpg"},
+        {"ten":"196","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734717/196.jpg"},
+        {"ten":"197","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734718/197.jpg"},
+        {"ten":"261001","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734723/261001.jpg"}
+      ],
+      "10A1 dìm/Lgpong qthy": [
+        {"ten":"206","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734729/206.jpg"},
+        {"ten":"223","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734751/223.jpg"},
+        {"ten":"224","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734752/224.jpg"},
+        {"ten":"225","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734753/225.jpg"},
+        {"ten":"226","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734754/226.jpg"}
+      ],
+      "10A1 dìm/Ngha Thien": [
+        {"ten":"256","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734791/256.jpg"},
+        {"ten":"261","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734797/261.mp4"},
+        {"ten":"262","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734797/262.mp4"},
+        {"ten":"268","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734803/268.jpg"},
+        {"ten":"269","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734804/269.jpg"},
+        {"ten":"270","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734805/270.jpg"},
+        {"ten":"271","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734806/271.jpg"},
+        {"ten":"272","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734807/272.jpg"}
+      ],
+      "10A1 dìm/Nhuyen Linh Lam Tra Ngoc Ha": [
+        {"ten":"284","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734820/284.jpg"},
+        {"ten":"285","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734821/285.jpg"},
+        {"ten":"286","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734822/286.jpg"},
+        {"ten":"287","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734824/287.jpg"},
+        {"ten":"288","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734825/288.jpg"},
+        {"ten":"289","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734826/289.jpg"},
+        {"ten":"290","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734827/290.jpg"},
+        {"ten":"291","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734827/291.jpg"},
+        {"ten":"292","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734829/292.jpg"},
+        {"ten":"293","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734829/293.jpg"},
+        {"ten":"294","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734830/294.jpg"},
+        {"ten":"295","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734831/295.jpg"},
+        {"ten":"296","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734832/296.jpg"},
+        {"ten":"297","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734833/297.jpg"},
+        {"ten":"298","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734834/298.jpg"},
+        {"ten":"299","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734835/299.jpg"},
+        {"ten":"300","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734836/300.jpg"},
+        {"ten":"301","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734837/301.jpg"},
+        {"ten":"302","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734838/302.jpg"},
+        {"ten":"303","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734839/303.jpg"},
+        {"ten":"304","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734840/304.jpg"},
+        {"ten":"305","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734841/305.jpg"},
+        {"ten":"306","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734841/306.jpg"},
+        {"ten":"307","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734842/307.jpg"},
+        {"ten":"308","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734844/308.jpg"},
+        {"ten":"309","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734845/309.jpg"},
+        {"ten":"310","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734846/310.jpg"},
+        {"ten":"311","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734846/311.mp4"},
+        {"ten":"312","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734847/312.png"},
+        {"ten":"313","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734848/313.png"},
+        {"ten":"314","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734849/314.png"},
+        {"ten":"315","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734850/315.png"},
+        {"ten":"316","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734851/316.png"},
+        {"ten":"317","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734852/317.png"},
+        {"ten":"318","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734853/318.png"},
+        {"ten":"319","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734854/319.png"},
+        {"ten":"320","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734854/320.png"},
+        {"ten":"321","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734855/321.png"},
+        {"ten":"322","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734856/322.png"},
+        {"ten":"323","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734857/323.png"},
+        {"ten":"324","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734858/324.png"},
+        {"ten":"325","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734859/325.jpg"},
+        {"ten":"326","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734860/326.jpg"},
+        {"ten":"327","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734860/327.jpg"},
+        {"ten":"328","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734861/328.jpg"},
+        {"ten":"329","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734862/329.jpg"}
+      ],
+      "10A1 dìm/Ghan": [
+        {"ten":"330","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734863/330.jpg"},
+        {"ten":"331","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734864/331.png"},
+        {"ten":"332","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734864/332.png"},
+        {"ten":"333","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734865/333.jpg"},
+        {"ten":"334","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734867/334.jpg"},
+        {"ten":"335","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734867/335.jpg"},
+        {"ten":"336","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734868/336.jpg"},
+        {"ten":"337","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734869/337.jpg"}
+      ],
+      "10A1 dìm/Qanh Tvy": [
+        {"ten":"338","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734870/338.jpg"},
+        {"ten":"339","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734871/339.jpg"},
+        {"ten":"340","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734872/340.jpg"},
+        {"ten":"341","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734877/341.png"},
+        {"ten":"342","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734879/342.png"},
+        {"ten":"343","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734880/343.jpg"},
+        {"ten":"344","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734881/344.jpg"},
+        {"ten":"345","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734881/345.jpg"},
+        {"ten":"346","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734883/346.jpg"}
+      ],
+      "10A1 dìm/Qhuong Tnhi": [
+        {"ten":"347","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734886/347.jpg"},
+        {"ten":"348","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734888/348.png"},
+        {"ten":"349","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734888/349.png"},
+        {"ten":"350","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734889/350.jpg"},
+        {"ten":"351","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734890/351.jpg"},
+        {"ten":"352","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734891/352.jpg"},
+        {"ten":"353","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734892/353.png"},
+        {"ten":"354","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734893/354.png"},
+        {"ten":"355","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734894/355.jpg"},
+        {"ten":"356","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734895/356.jpg"},
+        {"ten":"357","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734896/357.jpg"},
+        {"ten":"358","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734897/358.jpg"},
+        {"ten":"359","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734898/359.jpg"},
+        {"ten":"360","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734899/360.jpg"},
+        {"ten":"361","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734900/361.jpg"},
+        {"ten":"362","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734901/362.jpg"},
+        {"ten":"363","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734902/363.jpg"},
+        {"ten":"364","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734903/364.jpg"},
+        {"ten":"365","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734903/365.jpg"},
+        {"ten":"366","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734904/366.jpg"},
+        {"ten":"367","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734905/367.jpg"},
+        {"ten":"368","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734906/368.jpg"},
+        {"ten":"369","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734907/369.jpg"},
+        {"ten":"370","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734908/370.jpg"},
+        {"ten":"371","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734909/371.jpg"},
+        {"ten":"372","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734910/372.jpg"},
+        {"ten":"373","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734911/373.jpg"},
+        {"ten":"374","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734912/374.jpg"},
+        {"ten":"375","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734913/375.jpg"},
+        {"ten":"376","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734914/376.jpg"},
+        {"ten":"377","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734925/377.jpg"},
+        {"ten":"378","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734926/378.jpg"},
+        {"ten":"379","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734927/379.jpg"},
+        {"ten":"380","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734928/380.jpg"},
+        {"ten":"381","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734929/381.jpg"},
+        {"ten":"382","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734930/382.jpg"}
+      ],
+      "10A1 dìm/Tuyet hanh nmt kngan": [
+        {"ten":"383","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798734932/383.mp4"},
+        {"ten":"384","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734932/384.jpg"},
+        {"ten":"385","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734933/385.jpg"},
+        {"ten":"386","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734934/386.jpg"},
+        {"ten":"387","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734935/387.jpg"},
+        {"ten":"388","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734936/388.jpg"},
+        {"ten":"389","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734937/389.jpg"},
+        {"ten":"390","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734938/390.jpg"},
+        {"ten":"391","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734939/391.jpg"},
+        {"ten":"392","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734940/392.jpg"},
+        {"ten":"393","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734941/393.jpg"},
+        {"ten":"394","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734941/394.jpg"},
+        {"ten":"395","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734942/395.jpg"},
+        {"ten":"396","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734943/396.jpg"},
+        {"ten":"397","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734944/397.jpg"},
+        {"ten":"398","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734945/398.jpg"},
+        {"ten":"399","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734946/399.jpg"},
+        {"ten":"400","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734947/400.jpg"},
+        {"ten":"401","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734948/401.jpg"},
+        {"ten":"402","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734949/402.jpg"},
+        {"ten":"403","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734950/403.jpg"},
+        {"ten":"404","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734950/404.jpg"},
+        {"ten":"405","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734951/405.jpg"},
+        {"ten":"406","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734952/406.jpg"},
+        {"ten":"407","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734953/407.jpg"},
+        {"ten":"408","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734954/408.jpg"},
+        {"ten":"409","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734955/409.jpg"},
+        {"ten":"410","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734956/410.jpg"},
+        {"ten":"411","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734957/411.gif"},
+        {"ten":"412","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734958/412.jpg"},
+        {"ten":"413","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734959/413.png"},
+        {"ten":"414","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734960/414.jpg"},
+        {"ten":"415","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734961/415.jpg"},
+        {"ten":"416","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734962/416.jpg"},
+        {"ten":"417","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734962/417.jpg"},
+        {"ten":"418","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734963/418.jpg"},
+        {"ten":"419","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734964/419.jpg"}
+      ],
+      "10A1 dìm/Tu lieu mat": [
+        {"ten":"422","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734965/422.jpg"},
+        {"ten":"423","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734966/423.jpg"},
+        {"ten":"424","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734967/424.jpg"},
+        {"ten":"439","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734968/439.jpg"},
+        {"ten":"440","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734969/440.jpg"},
+        {"ten":"441","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734970/441.jpg"},
+        {"ten":"442","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734971/442.jpg"},
+        {"ten":"443","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734972/443.jpg"},
+        {"ten":"444","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734972/444.jpg"},
+        {"ten":"445","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734973/445.jpg"},
+        {"ten":"446","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734974/446.jpg"},
+        {"ten":"447","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734975/447.jpg"},
+        {"ten":"448","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734976/448.jpg"},
+        {"ten":"449","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734977/449.jpg"},
+        {"ten":"450","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734978/450.jpg"},
+        {"ten":"451","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734979/451.jpg"},
+        {"ten":"452","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734980/452.jpg"},
+        {"ten":"453","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734981/453.jpg"},
+        {"ten":"454","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734982/454.jpg"},
+        {"ten":"455","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734982/455.jpg"},
+        {"ten":"456","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734983/456.jpg"},
+        {"ten":"457","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734984/457.jpg"},
+        {"ten":"458","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734985/458.jpg"},
+        {"ten":"459","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734986/459.jpg"},
+        {"ten":"460","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734987/460.jpg"},
+        {"ten":"461","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734988/461.jpg"},
+        {"ten":"462","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734989/462.jpg"},
+        {"ten":"463","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734990/463.jpg"},
+        {"ten":"464","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734991/464.jpg"},
+        {"ten":"465","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734992/465.jpg"},
+        {"ten":"466","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734993/466.jpg"},
+        {"ten":"467","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734993/467.jpg"},
+        {"ten":"468","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734994/468.jpg"},
+        {"ten":"469","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734995/469.jpg"},
+        {"ten":"470","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734996/470.jpg"},
+        {"ten":"471","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734997/471.jpg"},
+        {"ten":"472","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734998/472.jpg"},
+        {"ten":"473","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798734999/473.jpg"},
+        {"ten":"474","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735000/474.jpg"},
+        {"ten":"475","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735001/475.jpg"},
+        {"ten":"476","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735002/476.jpg"},
+        {"ten":"477","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735003/477.jpg"},
+        {"ten":"478","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735004/478.jpg"},
+        {"ten":"479","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735005/479.jpg"},
+        {"ten":"480","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735006/480.jpg"},
+        {"ten":"481","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735006/481.jpg"},
+        {"ten":"482","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735007/482.jpg"},
+        {"ten":"483","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735008/483.jpg"},
+        {"ten":"484","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735009/484.jpg"},
+        {"ten":"485","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735010/485.jpg"},
+        {"ten":"486","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735011/486.jpg"},
+        {"ten":"487","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735012/487.jpg"},
+        {"ten":"488","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735013/488.jpg"},
+        {"ten":"489","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735014/489.jpg"},
+        {"ten":"490","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735014/490.jpg"},
+        {"ten":"491","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735016/491.jpg"},
+        {"ten":"492","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735016/492.jpg"},
+        {"ten":"493","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735018/493.jpg"},
+        {"ten":"494","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735018/494.jpg"},
+        {"ten":"495","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735019/495.jpg"},
+        {"ten":"496","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735020/496.jpg"},
+        {"ten":"497","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735021/497.jpg"},
+        {"ten":"498","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735022/498.jpg"},
+        {"ten":"499","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735023/499.jpg"},
+        {"ten":"500","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735024/500.jpg"},
+        {"ten":"501","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735025/501.jpg"},
+        {"ten":"502","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735026/502.jpg"},
+        {"ten":"503","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735026/503.jpg"},
+        {"ten":"504","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735027/504.jpg"},
+        {"ten":"505","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735028/505.jpg"},
+        {"ten":"506","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735029/506.jpg"},
+        {"ten":"507","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735030/507.jpg"},
+        {"ten":"508","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735031/508.jpg"},
+        {"ten":"509","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735032/509.jpg"},
+        {"ten":"510","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735033/510.jpg"},
+        {"ten":"511","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735034/511.jpg"},
+        {"ten":"512","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735035/512.jpg"},
+        {"ten":"513","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735036/513.jpg"},
+        {"ten":"514","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735036/514.jpg"},
+        {"ten":"515","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735037/515.jpg"},
+        {"ten":"516","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735039/516.jpg"},
+        {"ten":"517","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735039/517.jpg"},
+        {"ten":"518","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735040/518.jpg"},
+        {"ten":"519","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735041/519.jpg"},
+        {"ten":"520","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735042/520.jpg"},
+        {"ten":"521","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735043/521.jpg"},
+        {"ten":"522","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735044/522.jpg"},
+        {"ten":"523","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735045/523.jpg"},
+        {"ten":"524","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735046/524.jpg"},
+        {"ten":"525","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735047/525.jpg"},
+        {"ten":"526","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735048/526.jpg"},
+        {"ten":"527","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735049/527.jpg"},
+        {"ten":"528","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735050/528.jpg"},
+        {"ten":"529","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735050/529.jpg"},
+        {"ten":"530","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735051/530.jpg"}
+      ],
+      "10A1 dìm/Tu lieu mat/[260207]": [
+        {"ten":"532","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735069/532.mp4"},
+        {"ten":"533","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735070/533.mp4"},
+        {"ten":"534","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735071/534.mp4"},
+        {"ten":"535","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735072/535.mp4"},
+        {"ten":"536","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735073/536.mp4"},
+        {"ten":"537","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735074/537.mp4"},
+        {"ten":"538","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735075/538.mp4"},
+        {"ten":"539","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735076/539.mp4"},
+        {"ten":"540","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735078/540.mp4"},
+        {"ten":"541","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735081/541.mp4"},
+        {"ten":"542","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735082/542.mp4"},
+        {"ten":"543","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735080/543.mp4"},
+        {"ten":"544","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735086/544.mp4"},
+        {"ten":"545","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735082/545.mp4"},
+        {"ten":"546","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735085/546.mp4"},
+        {"ten":"547","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735085/547.mp4"},
+        {"ten":"548","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735086/548.mp4"},
+        {"ten":"549","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735087/549.mp4"},
+        {"ten":"550","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735089/550.mp4"},
+        {"ten":"551","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735089/551.mp4"},
+        {"ten":"552","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735090/552.mp4"},
+        {"ten":"553","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735092/553.mp4"},
+        {"ten":"554","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735092/554.mp4"},
+        {"ten":"555","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735093/555.mp4"},
+        {"ten":"556","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735097/556.mp4"},
+        {"ten":"557","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735099/557.mp4"},
+        {"ten":"558","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735099/558.mp4"},
+        {"ten":"559","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735098/559.mp4"},
+        {"ten":"560","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735099/560.mp4"},
+        {"ten":"561","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735104/561.mp4"},
+        {"ten":"562","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735100/562.jpg"},
+        {"ten":"563","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735101/563.jpg"},
+        {"ten":"564","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735103/564.jpg"},
+        {"ten":"565","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735104/565.jpg"},
+        {"ten":"566","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735105/566.jpg"},
+        {"ten":"567","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735105/567.jpg"},
+        {"ten":"568","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735107/568.jpg"},
+        {"ten":"569","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735107/569.jpg"},
+        {"ten":"570","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735108/570.jpg"},
+        {"ten":"571","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735109/571.jpg"},
+        {"ten":"572","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735110/572.jpg"},
+        {"ten":"573","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735111/573.jpg"},
+        {"ten":"574","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735112/574.jpg"},
+        {"ten":"575","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735113/575.jpg"},
+        {"ten":"576","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735114/576.jpg"},
+        {"ten":"577","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735115/577.jpg"},
+        {"ten":"578","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735116/578.jpg"},
+        {"ten":"579","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735117/579.jpg"},
+        {"ten":"580","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735118/580.jpg"},
+        {"ten":"581","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735119/581.jpg"},
+        {"ten":"582","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735120/582.jpg"},
+        {"ten":"583","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735121/583.jpg"},
+        {"ten":"584","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735122/584.jpg"},
+        {"ten":"585","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735123/585.jpg"},
+        {"ten":"586","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735124/586.jpg"},
+        {"ten":"587","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735125/587.jpg"},
+        {"ten":"588","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735126/588.jpg"},
+        {"ten":"589","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735127/589.jpg"},
+        {"ten":"590","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735128/590.jpg"},
+        {"ten":"591","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735129/591.jpg"},
+        {"ten":"592","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735130/592.jpg"},
+        {"ten":"593","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735131/593.jpg"},
+        {"ten":"594","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735132/594.jpg"},
+        {"ten":"595","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735133/595.jpg"},
+        {"ten":"596","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735134/596.jpg"},
+        {"ten":"597","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735135/597.jpg"},
+        {"ten":"598","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735135/598.jpg"},
+        {"ten":"599","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735137/599.jpg"},
+        {"ten":"600","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735137/600.jpg"},
+        {"ten":"601","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735138/601.jpg"},
+        {"ten":"602","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735140/602.jpg"},
+        {"ten":"603","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735140/603.jpg"},
+        {"ten":"604","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735141/604.jpg"},
+        {"ten":"605","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735142/605.jpg"},
+        {"ten":"606","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735143/606.jpg"},
+        {"ten":"607","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735144/607.jpg"},
+        {"ten":"608","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735145/608.jpg"},
+        {"ten":"609","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735146/609.jpg"},
+        {"ten":"610","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735147/610.jpg"},
+        {"ten":"611","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735148/611.jpg"},
+        {"ten":"612","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735149/612.jpg"},
+        {"ten":"613","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735149/613.jpg"},
+        {"ten":"614","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735150/614.jpg"},
+        {"ten":"615","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735151/615.jpg"},
+        {"ten":"616","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735152/616.jpg"},
+        {"ten":"617","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735153/617.jpg"},
+        {"ten":"618","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735154/618.jpg"},
+        {"ten":"619","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735155/619.jpg"},
+        {"ten":"620","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735156/620.jpg"},
+        {"ten":"621","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735157/621.jpg"},
+        {"ten":"622","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735158/622.jpg"},
+        {"ten":"623","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735158/623.jpg"},
+        {"ten":"624","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735159/624.jpg"},
+        {"ten":"625","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735160/625.jpg"},
+        {"ten":"626","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735161/626.jpg"},
+        {"ten":"627","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735162/627.jpg"},
+        {"ten":"628","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735163/628.jpg"},
+        {"ten":"629","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735164/629.jpg"},
+        {"ten":"630","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735165/630.jpg"},
+        {"ten":"631","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735166/631.jpg"},
+        {"ten":"632","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735167/632.jpg"},
+        {"ten":"633","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735168/633.jpg"},
+        {"ten":"634","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735169/634.jpg"},
+        {"ten":"635","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735170/635.jpg"},
+        {"ten":"636","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735171/636.jpg"}
+      ],
+      "10A1 dìm/Tu lieu mat/Video": [
+        {"ten":"428","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735061/428.mp4"},
+        {"ten":"429","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735059/429.mp4"},
+        {"ten":"430","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735059/430.mp4"},
+        {"ten":"431","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735061/431.mov"},
+        {"ten":"432","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735062/432.mp4"},
+        {"ten":"433","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735063/433.mp4"},
+        {"ten":"434","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735064/434.mp4"},
+        {"ten":"435","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735065/435.mp4"},
+        {"ten":"436","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735066/436.mp4"},
+        {"ten":"437","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735067/437.mp4"},
+        {"ten":"438","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735068/438.mp4"}
+      ],
+      "10A1 dìm/To 4": [
+        {"ten":"637","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735172/637.jpg"},
+        {"ten":"638","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735173/638.jpg"},
+        {"ten":"639","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735174/639.jpg"},
+        {"ten":"640","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735175/640.jpg"},
+        {"ten":"641","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735176/641.jpg"},
+        {"ten":"642","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735177/642.jpg"},
+        {"ten":"643","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735178/643.jpg"},
+        {"ten":"644","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735179/644.jpg"},
+        {"ten":"645","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735180/645.jpg"},
+        {"ten":"646","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735181/646.jpg"},
+        {"ten":"647","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735182/647.jpg"},
+        {"ten":"648","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735183/648.jpg"},
+        {"ten":"649","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735184/649.jpg"},
+        {"ten":"650","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735185/650.jpg"},
+        {"ten":"651","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735186/651.jpg"},
+        {"ten":"652","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735187/652.jpg"},
+        {"ten":"653","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735188/653.jpg"}
+      ],
+      "10A1 dìm/To ba": [
+        {"ten":"251124","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735200/251124.mp4"},
+        {"ten":"654","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735192/654.mp4"},
+        {"ten":"655","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735193/655.mp4"},
+        {"ten":"656","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735194/656.mp4"}
+      ],
+      "10A1 dìm/To ba/[251230]": [
+        {"ten":"657","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735194/657.mp4"},
+        {"ten":"658","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735195/658.mp4"}
+      ],
+      "10A1 dìm/Vmteo": [
+        {"ten":"659","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735196/659.mp4"},
+        {"ten":"660","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735197/660.jpg"},
+        {"ten":"661","loai":"video","url":"https://res.cloudinary.com/airifuyuki/video/upload/v1798735199/661.mp4"},
+        {"ten":"662","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735200/662.jpg"},
+        {"ten":"663","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735201/663.jpg"},
+        {"ten":"664","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735202/664.jpg"},
+        {"ten":"665","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735203/665.jpg"},
+        {"ten":"666","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735204/666.jpg"},
+        {"ten":"667","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735205/667.jpg"},
+        {"ten":"668","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735206/668.jpg"},
+        {"ten":"669","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735207/669.jpg"},
+        {"ten":"670","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735208/670.jpg"},
+        {"ten":"671","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735209/671.jpg"},
+        {"ten":"672","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735210/672.gif"},
+        {"ten":"673","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735211/673.gif"},
+        {"ten":"674","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735212/674.png"},
+        {"ten":"675","loai":"image","url":"https://res.cloudinary.com/airifuyuki/image/upload/v1798735213/675.jpg"}
+      ]
+    };
 
-    // Chỉ đổi tên hiển thị có dấu trên web; key folder giữ y hệt data.json
     const FOLDER_LABELS = {
       "10a1": "Ảnh chung",
       "10a1/[261012]": "26/10/12",
@@ -319,16 +1121,16 @@
       "10A1 dìm/Lgpong qthy": "Lgpong Qthy",
       "10A1 dìm/Ngha Thien": "Nghà T. Hiền",
       "10A1 dìm/Nhuyen Linh Lam Tra Ngoc Ha": "Nhuận Linh Lâm Trà Ngọc Hà",
+      "10A1 dìm/Ghan": "Ngân",
       "10A1 dìm/Qanh Tvy": "Q. Anh T. Vy",
       "10A1 dìm/Qhuong Tnhi": "Q. Hương T. Nhi",
-      "10A1 dìm/Ghan": "Ngân",
-      "10A1 dìm/To 4": "Tổ 4",
-      "10A1 dìm/To ba": "Tổ 3",
-      "10A1 dìm/To ba/[251230]": "Tổ 3 · 25/12/30",
+      "10A1 dìm/Tuyet hanh nmt kngan": "Tuyết Hạnh NMT K. Ngân",
       "10A1 dìm/Tu lieu mat": "Tư liệu mật",
       "10A1 dìm/Tu lieu mat/[260207]": "Tư liệu mật · 26/02/07",
       "10A1 dìm/Tu lieu mat/Video": "Tư liệu mật · Video",
-      "10A1 dìm/Tuyet hanh nmt kngan": "Tuyết Hạnh NMT K. Ngân",
+      "10A1 dìm/To 4": "Tổ 4",
+      "10A1 dìm/To ba": "Tổ 3",
+      "10A1 dìm/To ba/[251230]": "Tổ 3 · 25/12/30",
       "10A1 dìm/Vmteo": "VM Tèo"
     };
 
@@ -368,40 +1170,18 @@
       "10A1 dìm/Lgpong qthy",
       "10A1 dìm/Ngha Thien",
       "10A1 dìm/Nhuyen Linh Lam Tra Ngoc Ha",
+      "10A1 dìm/Ghan",
       "10A1 dìm/Qanh Tvy",
       "10A1 dìm/Qhuong Tnhi",
-      "10A1 dìm/Ghan",
-      "10A1 dìm/To 4",
-      "10A1 dìm/To ba",
-      "10A1 dìm/To ba/[251230]",
+      "10A1 dìm/Tuyet hanh nmt kngan",
       "10A1 dìm/Tu lieu mat",
       "10A1 dìm/Tu lieu mat/[260207]",
       "10A1 dìm/Tu lieu mat/Video",
-      "10A1 dìm/Tuyet hanh nmt kngan",
+      "10A1 dìm/To 4",
+      "10A1 dìm/To ba",
+      "10A1 dìm/To ba/[251230]",
       "10A1 dìm/Vmteo"
     ];
-
-    // Giữ nguyên tên folder & ten file như data.json để dựng public_id Cloudinary
-    function buildExactCloudinaryUrl(folderKey, item) {
-      const type = item.loai === "video" ? "video" : "image";
-      const extFromUrl = (() => {
-        try {
-          const last = new URL(item.url).pathname.split("/").pop() || "";
-          const m = last.match(/(\.[a-z0-9]+)$/i);
-          return m ? m[1] : (type === "video" ? ".mp4" : ".jpg");
-        } catch {
-          return type === "video" ? ".mp4" : ".jpg";
-        }
-      })();
-      const hasExt = /\.[a-z0-9]+$/i.test(item.ten);
-      const rawPublicId = `${folderKey}/${item.ten}${hasExt ? "" : extFromUrl}`;
-      const encodedPath = rawPublicId
-        .split("/")
-        .map((seg) => encodeURIComponent(seg))
-        .join("/");
-
-      return `https://res.cloudinary.com/${CLOUD_NAME}/${type}/upload/${encodedPath}`;
-    }
 
     function slugId(prefix, key) {
       return `${prefix}-${key.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
@@ -411,7 +1191,7 @@
       return ITEM_LABELS[ten] || ten.replace(/_/g, " ");
     }
 
-    function buildCard(folderKey, item, idx) {
+    function buildCard(item, idx) {
       const figure = document.createElement("figure");
       figure.className = "item";
 
@@ -419,21 +1199,19 @@
       const label = `${idx + 1} · ${formatItemTitle(item.ten)}`;
       caption.textContent = label;
 
-      const src = buildExactCloudinaryUrl(folderKey, item);
-
       if (item.loai === "video") {
         const video = document.createElement("video");
         video.controls = true;
         video.preload = "metadata";
         video.playsInline = true;
-        video.src = src;
+        video.src = item.url;
         video.addEventListener("error", () => {
           caption.textContent = `${label} — lỗi tải`;
         });
         figure.appendChild(video);
       } else {
         const img = document.createElement("img");
-        img.src = src;
+        img.src = item.url;
         img.alt = formatItemTitle(item.ten);
         img.loading = "lazy";
         img.addEventListener("error", () => {
@@ -474,7 +1252,7 @@
           h3.textContent = `Ảnh (${imgs.length})`;
           const grid = document.createElement("div");
           grid.className = "grid";
-          imgs.forEach((item, idx) => grid.appendChild(buildCard(key, item, idx)));
+          imgs.forEach((item, idx) => grid.appendChild(buildCard(item, idx)));
           panel.append(h3, grid);
         }
 
@@ -483,7 +1261,7 @@
           h3.textContent = `Video (${vids.length})`;
           const list = document.createElement("div");
           list.className = "video-list";
-          vids.forEach((item, idx) => list.appendChild(buildCard(key, item, idx)));
+          vids.forEach((item, idx) => list.appendChild(buildCard(item, idx)));
           panel.append(h3, list);
         }
 
@@ -535,35 +1313,18 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     });
 
-    async function init() {
-      let apiData = window.API_DATA || null;
-      if (!apiData) {
-        try {
-          const res = await fetch("./data.json", { cache: "no-store" });
-          if (res.ok) apiData = await res.json();
-        } catch (_) {}
-      }
+    const allKeys = Object.keys(API_DATA);
+    const lopKeys = [
+      ...LOP_ORDER.filter((k) => k in API_DATA),
+      ...allKeys.filter((k) => k.startsWith("10a1") && !LOP_ORDER.includes(k))
+    ];
+    const dimKeys = [
+      ...DIM_ORDER.filter((k) => k in API_DATA),
+      ...allKeys.filter((k) => k.startsWith("10A1 dìm") && !DIM_ORDER.includes(k))
+    ];
 
-      if (!apiData) {
-        document.getElementById("lop-panels").innerHTML = "<p>Không đọc được data.json</p>";
-        return;
-      }
-
-      const allKeys = Object.keys(apiData);
-      const lopKeys = [
-        ...LOP_ORDER.filter((k) => k in apiData),
-        ...allKeys.filter((k) => k.startsWith("10a1") && !LOP_ORDER.includes(k))
-      ];
-      const dimKeys = [
-        ...DIM_ORDER.filter((k) => k in apiData),
-        ...allKeys.filter((k) => k.startsWith("10A1 dìm") && !DIM_ORDER.includes(k))
-      ];
-
-      renderSection(lopKeys, apiData, "lop-tabs", "lop-panels", "lop");
-      renderSection(dimKeys, apiData, "dim-tabs", "dim-panels", "dim");
-    }
-
-    init();
+    renderSection(lopKeys, API_DATA, "lop-tabs", "lop-panels", "lop");
+    renderSection(dimKeys, API_DATA, "dim-tabs", "dim-panels", "dim");
   </script>
 </body>
 </html>
