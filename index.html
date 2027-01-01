@@ -326,71 +326,6 @@
       color: var(--muted);
       background: rgba(20, 23, 30, 0.96);
     }
-  .lock-modal[hidden] { display: none; }
-.lock-modal {
-  position: fixed;
-  inset: 0;
-  z-index: 999;
-  background: rgba(8, 10, 14, 0.78);
-  backdrop-filter: blur(8px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-}
-.lock-card {
-  width: 100%;
-  max-width: 640px;
-  background: #151922;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-}
-.lock-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
-.lock-close, .lock-btn {
-  padding: 8px 14px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: #232938;
-  color: #fff;
-  cursor: pointer;
-}
-.lock-btn.primary { background: #fff; color: #111318; font-weight: 700; }
-.lock-choice-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 600px) { .lock-choice-grid { grid-template-columns: 1fr; } }
-.lock-box {
-  text-align: left;
-  padding: 18px;
-  border-radius: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  background: #1c212e;
-  color: #fff;
-  cursor: pointer;
-}
-.lock-box:hover { border-color: #fff; transform: translateY(-2px); }
-.quiz-img { width: 100%; max-height: 240px; object-fit: cover; border-radius: 12px; display: block; margin-bottom: 12px; }
-.quiz-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
-.lock-hint {
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: rgba(255, 214, 102, 0.12);
-  border: 1px solid rgba(255, 214, 102, 0.35);
-  color: #ffe39a;
-  margin: 10px 0;
-  white-space: pre-line;
-  line-height: 1.5;
-}
-.lock-input {
-  width: 100%;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background: #0f1218;
-  color: #fff;
-  margin: 10px 0;
-}
-.lock-err { color: #ff7b7b; font-size: 0.9rem; min-height: 20px; }
   </style>
 </head>
 <body>
@@ -449,55 +384,7 @@
       </section>
     </main>
   </div>
-<div class="lock-modal" id="lock-modal" hidden>
-  <div class="lock-card">
-    <div class="lock-head">
-      <strong id="lock-title">Mục bị khóa</strong>
-      <button type="button" class="lock-close" id="lock-close">Đóng</button>
-    </div>
 
-    <div id="lock-step-menu" class="lock-choice-grid">
-      <button type="button" class="lock-box" id="choose-game1">
-        <strong>🎮 Chơi minigame nhận gợi ý</strong>
-        <p style="margin:6px 0 0;color:#cfd6e4;font-size:0.9rem;">5 ảnh trộn, chọn đúng ai để mở gợi ý.</p>
-      </button>
-      <button type="button" class="lock-box" id="choose-pass">
-        <strong>🔑 Nhập trực tiếp mật khẩu</strong>
-        <p style="margin:6px 0 0;color:#cfd6e4;font-size:0.9rem;">Có pass rồi thì mở thẳng luôn.</p>
-      </button>
-    </div>
-
-    <div id="lock-step-game1" hidden>
-      <img id="g1-img" class="quiz-img" alt="Ảnh minigame">
-      <div id="g1-status" style="margin-bottom:8px;color:#cfd6e4;font-size:0.9rem;"></div>
-      <div id="g1-opts" class="quiz-opts"></div>
-      <div id="g1-hint" class="lock-hint" hidden></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="lock-btn primary" id="g1-to-pass" hidden>Nhập mật khẩu</button>
-        <button type="button" class="lock-btn" id="g1-back">Quay lại</button>
-      </div>
-    </div>
-
-    <div id="lock-step-pass" hidden>
-      <div id="pass-hint-box" class="lock-hint" hidden></div>
-      <label for="lock-pass-input">Nhập mật khẩu:</label>
-      <input type="password" id="lock-pass-input" class="lock-input" autocomplete="off">
-      <div class="lock-err" id="lock-err"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="lock-btn primary" id="lock-submit">Mở khóa</button>
-        <button type="button" class="lock-btn" id="pass-to-game1">Chơi minigame 1</button>
-      </div>
-    </div>
-
-    <div id="lock-step-game2" hidden>
-      <p style="margin:0 0 8px;color:#ff9e9e;">Sai mật khẩu rồi! Qua <strong>Minigame 2: Đố nhanh 10s</strong> để mở lại ô nhập pass.</p>
-      <div id="g2-timer" style="font-weight:700;margin-bottom:8px;">10s</div>
-      <div id="g2-question" style="margin-bottom:10px;"></div>
-      <div id="g2-opts" class="quiz-opts"></div>
-      <div class="lock-err" id="g2-err"></div>
-    </div>
-  </div>
-</div>
   <script>
     const VAN_NGHE_DIR = "img/10a1/261120";
     const VAN_NGHE_IMAGES = [
@@ -1419,7 +1306,7 @@
       return figure;
     }
 
-  function renderSection(keys, apiData, tabsId, panelsId, prefix) {
+    function renderSection(keys, apiData, tabsId, panelsId, prefix) {
       const tabsEl = document.getElementById(tabsId);
       const panelsEl = document.getElementById(panelsId);
       tabsEl.innerHTML = "";
@@ -1431,7 +1318,6 @@
         btn.type = "button";
         btn.className = `tab-btn${i === 0 ? " active" : ""}`;
         btn.dataset.target = panelId;
-        btn.dataset.key = key;
         btn.textContent = FOLDER_LABELS[key] || key;
         tabsEl.appendChild(btn);
 
@@ -1464,19 +1350,10 @@
         panelsEl.appendChild(panel);
       });
 
-const buttons = tabsEl.querySelectorAll(".tab-btn");
+      const buttons = tabsEl.querySelectorAll(".tab-btn");
       buttons.forEach((btn) => {
         btn.addEventListener("click", () => {
           const targetId = btn.dataset.target;
-          const tabKey = btn.dataset.key;
-          if (
-            window.LOCKED_TABS &&
-            window.LOCKED_TABS[tabKey] &&
-            !window.unlockedTabs?.has(tabKey)
-          ) {
-            window.openLockModal(tabKey, btn.textContent, btn, panelsEl, buttons);
-            return;
-          }
           buttons.forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           panelsEl.querySelectorAll(".panel").forEach((p) => {
@@ -1723,222 +1600,6 @@ const buttons = tabsEl.querySelectorAll(".tab-btn");
 
     renderSection(lopKeys, API_DATA, "lop-tabs", "lop-panels", "lop");
     renderSection(dimKeys, API_DATA, "dim-tabs", "dim-panels", "dim");
-    (() => {
-  const LOCKED_TABS = {
-    "10A1 dìm/10A1 dìm/Atuan Mimi": {
-      pass: "5017",
-      hints: [
-        "1. Liên quan tới ngày sinh của ATuấn và Ngọc Như (nhớ viết hoa tên nha).",
-        "2. Thử cộng lại xem.",
-        "3. Tuy không sinh cùng ngày, cùng tháng, cùng năm nhưng nguyện cộng lại.",
-        "4. Tuấn + Như = ?",
-        "5. Tổng hợp cả 4 gợi ý trên: liên quan ngày sinh ATuấn & Ngọc Như (viết hoa tên), thử cộng lại, tuy không sinh cùng ngày/tháng/năm nhưng nguyện cộng lại, Tuấn + Như = ?."
-      ],
-      pool: [
-        { url: "img/minigame/atuan-mimi-1.jpg", answer: "Anh Tuấn", options: ["Anh Tuấn", "Ngọc Như", "Khang Khôi", "Khánh"] },
-        { url: "img/minigame/atuan-mimi-2.jpg", answer: "Ngọc Như", options: ["Ngọc Như", "Anh Tuấn", "Hải Hà", "Tổ 4"] },
-        { url: "img/minigame/atuan-mimi-3.jpg", answer: "Khang Khôi", options: ["Khang Khôi", "Anh Tuấn", "Ngọc Như", "Bán trú"] },
-        { url: "img/minigame/atuan-mimi-4.jpg", answer: "Anh Tuấn", options: ["Anh Tuấn", "Khánh", "Ngọc Như", "Vmt"] },
-        { url: "img/minigame/atuan-mimi-5.jpg", answer: "Ngọc Như", options: ["Ngọc Như", "Khang Khôi", "Hải Hà", "Anh Tuấn"] }
-      ],
-      trivia: [
-        { q: "Mục này đang khóa của cặp nào?", opts: ["ATuấn & Ngọc Như", "Tổ 3", "Bán trú", "Vmt"], ans: 0 },
-        { q: "12A1 viết ngược là gì?", opts: ["1A21", "12A1", "A121", "21A1"], ans: 0 },
-        { q: "Mục này thuộc kho nào?", opts: ["Ảnh lớp", "Ảnh dìm", "Ảnh nền", "Video"], ans: 1 }
-      ]
-    },
-    "10A1 dìm/10A1 dìm/Khang Khôi": {
-      pass: "514",
-      hints: [
-        "1. Đếm ký tự.",
-        "2. Tên của Khang có bao nhiêu chữ?",
-        "3. Tính cả khoảng cách.",
-        "4. Tên Khôi có bao nhiêu chữ?",
-        "5. Tổng hợp cả 4 gợi ý trên: đếm ký tự, tên Khang có bao nhiêu chữ, tính cả khoảng cách, tên Khôi có bao nhiêu chữ."
-      ],
-      pool: [
-        { url: "img/minigame/khang-khoi-1.jpg", answer: "Khang Khôi", options: ["Khang Khôi", "Anh Tuấn", "Khánh", "Ngọc Như"] },
-        { url: "img/minigame/khang-khoi-2.jpg", answer: "Khánh", options: ["Khánh", "Khang Khôi", "Hải Hà", "Tổ 4"] },
-        { url: "img/minigame/khang-khoi-3.jpg", answer: "Khang Khôi", options: ["Khang Khôi", "Bán trú", "Vmt", "Anh Tuấn"] },
-        { url: "img/minigame/khang-khoi-4.jpg", answer: "Anh Tuấn", options: ["Anh Tuấn", "Khang Khôi", "Khánh", "Ngọc Như"] },
-        { url: "img/minigame/khang-khoi-5.jpg", answer: "Khang Khôi", options: ["Khang Khôi", "Hải Hà", "Khánh", "Vmt"] }
-      ],
-      trivia: [
-        { q: "Tab này tên là gì?", opts: ["Khang Khôi", "Atuan Mimi", "Tổ 4", "Khánh"], ans: 0 },
-        { q: "Nhập sai pass sẽ sang gì?", opts: ["Minigame 2", "Trang chủ", "Ảnh lớp", "Tải lại"], ans: 0 },
-        { q: "Minigame 1 có mấy ảnh?", opts: ["3 ảnh", "5 ảnh", "7 ảnh", "10 ảnh"], ans: 1 }
-      ]
-    }
-  };
-
-  function formatHintBlock(hints) {
-    return `Gợi ý (có 5 cái):\n${hints.join("\n")}`;
-  }
-
-  const unlockedTabs = new Set();
-  const discoveredHints = new Set();
-  const modal = document.getElementById("lock-modal");
-  if (!modal) return;
-
-  let activeKey = null, activeBtn = null, activePanelId = null, activePanelsEl = null, activeButtons = null;
-  let g1Queue = [], g1Index = 0, g2TimerId = null, g2Idx = 0;
-
-  function showStep(name) {
-    ["menu", "game1", "pass", "game2"].forEach((s) => {
-      document.getElementById(`lock-step-${s}`).hidden = s !== name;
-    });
-  }
-
-  function closeModal() {
-    clearInterval(g2TimerId);
-    modal.hidden = true;
-  }
-
-  function openTabNow() {
-    unlockedTabs.add(activeKey);
-    activeButtons.forEach((b) => b.classList.remove("active"));
-    activeBtn.classList.add("active");
-    activePanelsEl.querySelectorAll(".panel").forEach((p) => {
-      p.classList.toggle("active", p.id === activePanelId);
-    });
-    closeModal();
-  }
-
-  window.openLockModal = function openLockModal(key, label, btn, panelsEl, buttons) {
-    activeKey = key;
-    activeBtn = btn;
-    activePanelId = btn.dataset.target;
-    activePanelsEl = panelsEl;
-    activeButtons = buttons;
-    document.getElementById("lock-title").textContent = `Khóa: ${label}`;
-    document.getElementById("lock-err").textContent = "";
-    document.getElementById("lock-pass-input").value = "";
-    showStep("menu");
-    modal.hidden = false;
-  };
-
-  function shuffle(arr) {
-    const a = [...arr];
-    for (let i = a.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [a[i], a[j]] = [a[j], a[i]];
-    }
-    return a;
-  }
-
-  function startGame1() {
-    const cfg = LOCKED_TABS[activeKey];
-    g1Queue = shuffle(cfg.pool).slice(0, 5);
-    g1Index = 0;
-    document.getElementById("g1-hint").hidden = true;
-    document.getElementById("g1-to-pass").hidden = true;
-    showStep("game1");
-    renderGame1Card();
-  }
-
-  function renderGame1Card() {
-    const cfg = LOCKED_TABS[activeKey];
-    const card = g1Queue[g1Index % g1Queue.length];
-    const imgEl = document.getElementById("g1-img");
-    imgEl.src = card.url;
-    document.getElementById("g1-status").textContent = `Ảnh ${(g1Index % g1Queue.length) + 1}/5 — Đây là ảnh của ai?`;
-
-    const optsEl = document.getElementById("g1-opts");
-    optsEl.innerHTML = "";
-    shuffle(card.options).forEach((opt) => {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "lock-btn";
-      b.textContent = opt;
-      b.onclick = () => {
-        if (opt === card.answer) {
-          discoveredHints.add(activeKey);
-          const hintEl = document.getElementById("g1-hint");
-          hintEl.textContent = formatHintBlock(cfg.hints);
-          hintEl.hidden = false;
-          document.getElementById("g1-to-pass").hidden = false;
-        } else {
-          g1Index += 1;
-          renderGame1Card();
-        }
-      };
-      optsEl.appendChild(b);
-    });
-  }
-
-  function openPassStep() {
-    const cfg = LOCKED_TABS[activeKey];
-    const box = document.getElementById("pass-hint-box");
-    if (discoveredHints.has(activeKey)) {
-      box.textContent = formatHintBlock(cfg.hints);
-      box.hidden = false;
-    } else {
-      box.hidden = true;
-    }
-    document.getElementById("lock-err").textContent = "";
-    showStep("pass");
-  }
-
-  function startGame2() {
-    clearInterval(g2TimerId);
-    g2Idx = 0;
-    let left = 10;
-    showStep("game2");
-
-    const renderQ = () => {
-      const cfg = LOCKED_TABS[activeKey];
-      const item = cfg.trivia[g2Idx % cfg.trivia.length];
-      document.getElementById("g2-question").textContent = item.q;
-      document.getElementById("g2-err").textContent = "";
-      const opts = document.getElementById("g2-opts");
-      opts.innerHTML = "";
-      item.opts.forEach((txt, i) => {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "lock-btn";
-        b.textContent = txt;
-        b.onclick = () => {
-          if (i === item.ans) {
-            clearInterval(g2TimerId);
-            openPassStep();
-          } else {
-            g2Idx += 1;
-            left = Math.max(left, 6);
-            renderQ();
-          }
-        };
-        opts.appendChild(b);
-      });
-    };
-
-    renderQ();
-    const timerEl = document.getElementById("g2-timer");
-    timerEl.textContent = `${left}s`;
-    g2TimerId = setInterval(() => {
-      left -= 1;
-      timerEl.textContent = `${left}s`;
-      if (left <= 0) {
-        clearInterval(g2TimerId);
-        openPassStep();
-      }
-    }, 1000);
-  }
-
-  document.getElementById("lock-close").onclick = closeModal;
-  document.getElementById("choose-game1").onclick = startGame1;
-  document.getElementById("choose-pass").onclick = openPassStep;
-  document.getElementById("g1-back").onclick = () => showStep("menu");
-  document.getElementById("g1-to-pass").onclick = openPassStep;
-  document.getElementById("pass-to-game1").onclick = startGame1;
-  document.getElementById("lock-submit").onclick = () => {
-    const val = document.getElementById("lock-pass-input").value.trim();
-    if (val === LOCKED_TABS[activeKey].pass) {
-      openTabNow();
-    } else {
-      startGame2();
-    }
-  };
-})();
   </script>
 </body>
 </html>
