@@ -296,7 +296,10 @@
   </div>
 
   <script>
-    const DISPLAY_NAMES = {
+    const CLOUD_NAME = "airifuyuki";
+
+    // Chỉ đổi tên hiển thị có dấu trên web; key folder giữ y hệt data.json
+    const FOLDER_LABELS = {
       "10a1": "Ảnh chung",
       "10a1/[261012]": "26/10/12",
       "10a1/[261016]": "26/10/16",
@@ -329,7 +332,7 @@
       "10A1 dìm/Vmteo": "VM Tèo"
     };
 
-    const TITLE_OVERRIDES = {
+    const ITEM_LABELS = {
       "Hát_20.11.26_1": "Hát 20.11.26 (1)",
       "Hát_20.11.26_2": "Hát 20.11.26 (2)",
       "Hát_20.11.26_3": "Hát 20.11.26 (3)",
@@ -351,7 +354,6 @@
       "10a1/[261022]",
       "10a1/[261102]",
       "10a1/[261119]",
-      "Văn nghệ 201126",
       "10a1/Văn nghệ 201126",
       "10a1/[261121] Đi suối Mơ"
     ];
@@ -379,36 +381,60 @@
       "10A1 dìm/Vmteo"
     ];
 
-    function formatLabel(raw) {
-      return TITLE_OVERRIDES[raw] || raw.replace(/_/g, " ");
+    // Giữ nguyên tên folder & ten file như data.json để dựng public_id Cloudinary
+    function buildExactCloudinaryUrl(folderKey, item) {
+      const type = item.loai === "video" ? "video" : "image";
+      const extFromUrl = (() => {
+        try {
+          const last = new URL(item.url).pathname.split("/").pop() || "";
+          const m = last.match(/(\.[a-z0-9]+)$/i);
+          return m ? m[1] : (type === "video" ? ".mp4" : ".jpg");
+        } catch {
+          return type === "video" ? ".mp4" : ".jpg";
+        }
+      })();
+      const hasExt = /\.[a-z0-9]+$/i.test(item.ten);
+      const rawPublicId = `${folderKey}/${item.ten}${hasExt ? "" : extFromUrl}`;
+      const encodedPath = rawPublicId
+        .split("/")
+        .map((seg) => encodeURIComponent(seg))
+        .join("/");
+
+      return `https://res.cloudinary.com/${CLOUD_NAME}/${type}/upload/${encodedPath}`;
     }
 
     function slugId(prefix, key) {
       return `${prefix}-${key.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
     }
 
-    function buildMediaCard(item, idx) {
+    function formatItemTitle(ten) {
+      return ITEM_LABELS[ten] || ten.replace(/_/g, " ");
+    }
+
+    function buildCard(folderKey, item, idx) {
       const figure = document.createElement("figure");
       figure.className = "item";
 
       const caption = document.createElement("figcaption");
-      const label = `${idx + 1} · ${formatLabel(item.ten)}`;
+      const label = `${idx + 1} · ${formatItemTitle(item.ten)}`;
       caption.textContent = label;
+
+      const src = buildExactCloudinaryUrl(folderKey, item);
 
       if (item.loai === "video") {
         const video = document.createElement("video");
         video.controls = true;
         video.preload = "metadata";
         video.playsInline = true;
-        video.src = item.url;
+        video.src = src;
         video.addEventListener("error", () => {
           caption.textContent = `${label} — lỗi tải`;
         });
         figure.appendChild(video);
       } else {
         const img = document.createElement("img");
-        img.src = item.url;
-        img.alt = formatLabel(item.ten);
+        img.src = src;
+        img.alt = formatItemTitle(item.ten);
         img.loading = "lazy";
         img.addEventListener("error", () => {
           caption.textContent = `${label} — lỗi tải`;
@@ -426,17 +452,13 @@
       tabsEl.innerHTML = "";
       panelsEl.innerHTML = "";
 
-      const validKeys = keys.filter((k) => Array.isArray(apiData[k]));
-
-      validKeys.forEach((key, i) => {
+      keys.forEach((key, i) => {
         const panelId = slugId(prefix, key);
-        const label = DISPLAY_NAMES[key] || key;
-
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = `tab-btn${i === 0 ? " active" : ""}`;
         btn.dataset.target = panelId;
-        btn.textContent = label;
+        btn.textContent = FOLDER_LABELS[key] || key;
         tabsEl.appendChild(btn);
 
         const panel = document.createElement("div");
@@ -448,21 +470,21 @@
         const vids = items.filter((x) => x.loai === "video");
 
         if (imgs.length) {
-          const h3Img = document.createElement("h3");
-          h3Img.textContent = `Ảnh (${imgs.length})`;
+          const h3 = document.createElement("h3");
+          h3.textContent = `Ảnh (${imgs.length})`;
           const grid = document.createElement("div");
           grid.className = "grid";
-          imgs.forEach((item, idx) => grid.appendChild(buildMediaCard(item, idx)));
-          panel.append(h3Img, grid);
+          imgs.forEach((item, idx) => grid.appendChild(buildCard(key, item, idx)));
+          panel.append(h3, grid);
         }
 
         if (vids.length) {
-          const h3Vid = document.createElement("h3");
-          h3Vid.textContent = `Video (${vids.length})`;
+          const h3 = document.createElement("h3");
+          h3.textContent = `Video (${vids.length})`;
           const list = document.createElement("div");
           list.className = "video-list";
-          vids.forEach((item, idx) => list.appendChild(buildMediaCard(item, idx)));
-          panel.append(h3Vid, list);
+          vids.forEach((item, idx) => list.appendChild(buildCard(key, item, idx)));
+          panel.append(h3, list);
         }
 
         panelsEl.appendChild(panel);
@@ -514,15 +536,16 @@
     });
 
     async function init() {
-      let apiData = null;
-      try {
-        const res = await fetch("./data.json", { cache: "no-store" });
-        if (res.ok) apiData = await res.json();
-      } catch (_) {}
-
-      if (!apiData && window.API_DATA) apiData = window.API_DATA;
+      let apiData = window.API_DATA || null;
       if (!apiData) {
-        document.getElementById("lop-panels").innerHTML = "<p>Không tìm thấy data.json</p>";
+        try {
+          const res = await fetch("./data.json", { cache: "no-store" });
+          if (res.ok) apiData = await res.json();
+        } catch (_) {}
+      }
+
+      if (!apiData) {
+        document.getElementById("lop-panels").innerHTML = "<p>Không đọc được data.json</p>";
         return;
       }
 
