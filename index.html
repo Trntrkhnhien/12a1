@@ -92,29 +92,18 @@
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.42));
     }
 
-    .curved-title-wrap {
+.curved-title-wrap {
       width: 100%;
       max-width: 960px;
       margin: 0 auto;
       padding: 0 8px;
-      filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.6));
+      filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.45));
     }
     .curved-title-svg {
       width: 100%;
       height: auto;
       display: block;
       overflow: visible;
-    }
-    .curved-title-text {
-      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
-      font-size: 92px;
-      font-weight: 900;
-      letter-spacing: 3px;
-      fill: #ffffff;
-      stroke: #ffffff;
-      stroke-width: 9px;
-      stroke-linejoin: round;
-      paint-order: stroke fill;
     }
     .curved-title-shadow {
       font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
@@ -123,10 +112,22 @@
       letter-spacing: 3px;
       fill: #111318;
       stroke: #111318;
-      stroke-width: 12px;
+      stroke-width: 4px;
       stroke-linejoin: round;
       paint-order: stroke fill;
-      transform: translate(0px, 15px);
+      transform: translate(0px, 11px);
+      opacity: 0.92;
+    }
+    .curved-title-text {
+      font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+      font-size: 92px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      fill: #ffffff;
+      stroke: #111318;
+      stroke-width: 5px;
+      stroke-linejoin: round;
+      paint-order: stroke fill;
     }
 
     @media (max-width: 760px) {
@@ -148,14 +149,15 @@
       .curved-title-shadow {
         font-size: 116px;
         letter-spacing: 2px;
-        stroke-width: 12px;
       }
       .curved-title-shadow {
-        fill: #111318;
-        stroke: #111318;
-        stroke-width: 14px;
-        transform: translate(0px, 18px);
+        stroke-width: 5px;
+        transform: translate(0px, 13px);
       }
+      .curved-title-text {
+        stroke-width: 6px;
+      }
+    }
       .hero p {
         order: 2;
         margin: 18px 0 12px;
