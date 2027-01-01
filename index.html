@@ -1467,7 +1467,7 @@ const EXTRA_DATA = {
     for (const [key, list] of Object.entries(EXTRA_DATA)) {
       API_DATA[key] = [...(API_DATA[key] || []), ...list];
     }
-        const allKeys = Object.keys(API_DATA);
+    const allKeys = Object.keys(API_DATA);
     const lopKeys = [
       ...LOP_ORDER.filter((k) => k in API_DATA),
       ...allKeys.filter((k) => k.startsWith("10a1") && !LOP_ORDER.includes(k))
