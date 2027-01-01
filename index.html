@@ -384,7 +384,7 @@
       },
       "anhdim": {
         "anh": ["10A1 dìm/1.jpg","10A1 dìm/2.jpg","10A1 dìm/3.png","10A1 dìm/4.jpg","10A1 dìm/6.jpg","10A1 dìm/7.png","10A1 dìm/8.png","10A1 dìm/9.png","10A1 dìm/10.jpg","10A1 dìm/11.jpg","10A1 dìm/12.jpg","10A1 dìm/13.jpg","10A1 dìm/14.jpg"],
-        "video": ["10A1 dìm/5.mp4","10A1 dìm/[250329].mp4","10A1 dìm/[250523] 1.mp4","10A1 dìm/[250523] 2.mp4","10A1 dìm/[251023].mp4","10A1 dìm/261119.mp4"],
+        "video": ["10A1 dìm/5.mp4","10A1 dìm/[250329].mp4","10A1 dìm/[250523] 1.mp4","10A1 dìm/[250523] 2.mp4","10A1 dìm/[251023].mp4","10A1 dìm/[261119].mp4"],
         "folders": [
           { "key": "atuan_mimi", "label": "Atuan Mimi", "folder": "10A1 dìm/Atuan Mimi/", "anh": ["15.jpg","16.jpg","17.jpg","18.jpg","20.jpg","21.jpg","22.jpg","23.jpg","24.jpg","25.jpg","28.jpg","30.jpg","31.jpg","32.jpg","33.jpg","34.png","35.png","36.png","37.png","38.png","39.png","40.png","41.png","42.jpg","43.jpg","44.jpg","45.jpg","46.jpg","47.jpg"], "video": ["19.mp4","26.mp4","27.mp4","29.mp4"], "subfolders": [] },
           { "key": "ban_tru", "label": "Bán trú", "folder": "10A1 dìm/Bán trú/", "anh": ["48.jpg","51.jpg","52.jpg","53.jpg","54.jpg","55.jpg","56.jpg","57.jpg","58.jpg","59.jpg","60.jpg","61.jpg","62.jpg","63.jpg"], "video": ["49.mp4","50.mp4"], "subfolders": [] },
@@ -517,12 +517,16 @@
         figure.className = "item";
 
         const caption = document.createElement("figcaption");
-        caption.textContent = (typeof file === "object" && file.label) || `${idx + 1}`;
+        const label = (typeof file === "object" && file.label) || `${idx + 1}`;
+        caption.textContent = label;
 
         const img = document.createElement("img");
         img.src = buildCloudinaryUrl("image", file, folder);
         img.alt = name;
         img.loading = "lazy";
+        img.addEventListener("error", () => {
+          caption.textContent = `${label} - lỗi tải`;
+        });
 
         figure.appendChild(img);
         figure.appendChild(caption);
