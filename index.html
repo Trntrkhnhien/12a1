@@ -1530,6 +1530,7 @@ function buildLockUI(key, onUnlock) {
     <input type="password" class="pass-input" inputmode="numeric" placeholder="Nhập mật khẩu...">
     <div>
       <button type="button" class="btn-primary btn-submit-pass">Mở khóa</button>
+	  <button type="button" class="btn-secondary btn-go-mg1">🎮 Quay về Minigame 1</button>
       <button type="button" class="btn-secondary btn-back-choices">← Quay lại</button>
     </div>
     <div class="pass-msg"></div>
@@ -1548,6 +1549,7 @@ function buildLockUI(key, onUnlock) {
     </div>
     <div class="mg2-msg"></div>
     <div style="margin-top:10px;">
+	  <button type="button" class="btn-secondary btn-go-mg1">🎮 Chơi Minigame 1</button>
       <button type="button" class="btn-secondary btn-back-choices">← Quay lại</button>
     </div>
   `;
@@ -1666,7 +1668,14 @@ let mg1Timer = null;
             mg1Idx++;
             mg1Timer = setTimeout(renderMg1Question, 1800);
           };
-
+			root.querySelectorAll(".btn-go-mg1").forEach((btn) => {
+   			 btn.addEventListener("click", () => {
+    		  showOnly(mg1Card);
+    		  renderHints(mg1Card.querySelector(".hint-box"));
+    		  renderMg1Question();
+   			 });
+ 			 });
+			
           if (typeof fullEl.decode === "function") {
             fullEl.decode().then(revealFull).catch(revealFull);
           } else if (fullEl.complete) {
