@@ -1590,63 +1590,99 @@ function buildLockUI(key, onUnlock) {
           msgEl.innerHTML = `<div class="msg-error">Chưa thấy ảnh <code>${imgEl.src}</code> trên GitHub.</div>`;
         };
 
-const renderMg1Question = () => {
-  mg1Locked = false;
-  if (!mg1Pool.length) return;
-  if (mg1Idx >= mg1Pool.length) {
-    mg1Pool = shuffle(folderPool);
-    mg1Idx = 0;
-  }
-  const q = mg1Pool[mg1Idx];
-  const halfEl = mg1Card.querySelector(".mg1-img-half");
-  const fullEl = mg1Card.querySelector(".mg1-img-full");
-  const msgEl = mg1Card.querySelector(".mg1-msg");
+let mg1Timer = null;
 
-  msgEl.innerHTML = "";
-  halfEl.style.opacity = "1";
-  fullEl.style.opacity = "0";
-  halfEl.src = q.halfUrl;
-  fullEl.src = q.fullUrl;
-
-  halfEl.onerror = () => {
-    msgEl.innerHTML = `<div class="msg-error">Chưa thấy ảnh nửa: <code>${q.halfUrl}</code></div>`;
-  };
-  fullEl.onerror = () => {
-    msgEl.innerHTML = `<div class="msg-error">Chưa thấy ảnh full: <code>${q.fullUrl}</code></div>`;
-  };
-
-  const optsWrap = mg1Card.querySelector(".mg1-options");
-  optsWrap.innerHTML = "";
-  shuffle(q.options).forEach((opt) => {
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "mg1-opt-btn";
-    btn.textContent = opt;
-    btn.addEventListener("click", () => {
-      if (mg1Locked) return;
-      mg1Locked = true;
-      optsWrap.querySelectorAll("button").forEach((b) => { b.disabled = true; });
-
-      if (opt === q.answer) {
-        halfEl.style.opacity = "0";
-        fullEl.style.opacity = "1";
-        if (unlockedHintCount < cfg.hints.length) {
-          unlockedHintCount++;
-        }
-        msgEl.innerHTML = `<div class="msg-ok">Đúng rồi! Đã đổi sang ảnh full &amp; mở gợi ý ${unlockedHintCount}/5 🎉</div>`;
-        renderHints(mg1Card.querySelector(".hint-box"));
-        mg1Card.querySelector(".btn-go-pass").classList.remove("hidden");
-        mg1Idx++;
-        setTimeout(renderMg1Question, 1800);
-      } else {
-        msgEl.innerHTML = `<div class="msg-error">Sai rồi! Đổi sang tấm khác nha...</div>`;
-        mg1Idx++;
-        setTimeout(renderMg1Question, 800);
-      }
-    });
-    optsWrap.appendChild(btn);
+  (folderPool || []).forEach((item) => {
+    if (item?.halfUrl) {
+      const i = new Image();
+      i.src = item.halfUrl;
+    }
+    if (item?.fullUrl) {
+      const i = new Image();
+      i.src = item.fullUrl;
+    }
   });
-};
+
+  const renderMg1Question = () => {
+    clearTimeout(mg1Timer);
+    mg1Locked = false;
+    if (!mg1Pool.length) return;
+    if (mg1Idx >= mg1Pool.length) {
+      mg1Pool = shuffle(folderPool);
+      mg1Idx = 0;
+    }
+
+    const q = mg1Pool[mg1Idx];
+    const halfEl = mg1Card.querySelector(".mg1-img-half");
+    const fullEl = mg1Card.querySelector(".mg1-img-full");
+    const msgEl = mg1Card.querySelector(".mg1-msg");
+    const optsWrap = mg1Card.querySelector(".mg1-options");
+
+    msgEl.innerHTML = "";
+    halfEl.onload = null;
+    halfEl.onerror = null;
+    fullEl.onload = null;
+    fullEl.onerror = null;
+
+    halfEl.style.transition = "none";
+    fullEl.style.transition = "none";
+    halfEl.style.opacity = "1";
+    fullEl.style.opacity = "0";
+    halfEl.src = q.halfUrl;
+    fullEl.src = q.fullUrl;
+    void fullEl.offsetWidth;
+    halfEl.style.transition = "opacity 0.25s";
+    fullEl.style.transition = "opacity 0.25s";
+
+    halfEl.onerror = () => {
+      msgEl.innerHTML = `<div class="msg-error">Chưa thấy ảnh nửa: <code>${q.halfUrl}</code></div>`;
+    };
+    fullEl.onerror = () => {
+      msgEl.innerHTML = `<div class="msg-error">Chưa thấy ảnh full: <code>${q.fullUrl}</code></div>`;
+    };
+
+    optsWrap.innerHTML = "";
+    shuffle(q.options).forEach((opt) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "mg1-opt-btn";
+      btn.textContent = opt;
+      btn.addEventListener("click", () => {
+        if (mg1Locked) return;
+        mg1Locked = true;
+        optsWrap.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+
+        if (opt === q.answer) {
+          const revealFull = () => {
+            halfEl.style.opacity = "0";
+            fullEl.style.opacity = "1";
+            if (unlockedHintCount < cfg.hints.length) {
+              unlockedHintCount++;
+            }
+            msgEl.innerHTML = `<div class="msg-ok">Đúng rồi! Đã đổi sang ảnh full &amp; mở gợi ý ${unlockedHintCount}/${cfg.hints.length} 🎉</div>`;
+            renderHints(mg1Card.querySelector(".hint-box"));
+            mg1Card.querySelector(".btn-go-pass").classList.remove("hidden");
+            mg1Idx++;
+            mg1Timer = setTimeout(renderMg1Question, 1800);
+          };
+
+          if (typeof fullEl.decode === "function") {
+            fullEl.decode().then(revealFull).catch(revealFull);
+          } else if (fullEl.complete) {
+            revealFull();
+          } else {
+            fullEl.onload = revealFull;
+            fullEl.onerror = revealFull;
+          }
+        } else {
+          msgEl.innerHTML = `<div class="msg-error">Sai rồi! Đổi sang tấm khác nha...</div>`;
+          mg1Idx++;
+          mg1Timer = setTimeout(renderMg1Question, 800);
+        }
+      });
+      optsWrap.appendChild(btn);
+    });
+  };
 
     const optsWrap = mg1Card.querySelector(".mg1-options");
     optsWrap.innerHTML = "";
