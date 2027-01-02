@@ -1411,33 +1411,27 @@ const DIM_ORDER = [
 /* =====================================================================
    5 ẢNH MINIGAME 1 (TỰ GẮN ẢNH TRONG MỤC img TRÊN GITHUB)
    ===================================================================== */
-const MINIGAME1_DATA = [
-  {
-    url: "img/minigame/1.jpg",
-    options: ["ATuấn", "Ngọc Như", "Khang", "Khôi"],
-    answer: "ATuấn"
-  },
-  {
-    url: "img/minigame/2.jpg",
-    options: ["Ngọc Như", "ATuấn", "Hải Hà", "Khánh"],
-    answer: "Ngọc Như"
-  },
-  {
-    url: "img/minigame/3.jpg",
-    options: ["Khang", "Khôi", "Phùng", "Vmt"],
-    answer: "Khang"
-  },
-  {
-    url: "img/minigame/4.jpg",
-    options: ["Khôi", "Khang", "Q.Anh", "T.Vy"],
-    answer: "Khôi"
-  },
-  {
-    url: "img/minigame/5.jpg",
-    options: ["Hải Hà", "ATuấn", "Khánh", "Q.Hương"],
-    answer: "Hải Hà"
-  }
-];
+/* =====================================================================
+       20 ẢNH MINIGAME 1 (MỖI MỤC 10 TẤM: 5 TẤM NỬA + 5 TẤM FULL)
+       ===================================================================== */
+    const MINIGAME1_DATA = {
+      "10A1 dìm/10A1 dìm/Atuan Mimi": [
+        // 5 tấm bị che nửa (ban đầu)
+        { halfUrl: "img/minigame/atuan-mimi/1-nua.jpg", fullUrl: "img/minigame/atuan-mimi/1-full.jpg", options: ["ATuấn", "Ngọc Như", "Khang", "Khôi"], answer: "ATuấn" },
+        { halfUrl: "img/minigame/atuan-mimi/2-nua.jpg", fullUrl: "img/minigame/atuan-mimi/2-full.jpg", options: ["Ngọc Như", "ATuấn", "Hải Hà", "Khánh"], answer: "Ngọc Như" },
+        { halfUrl: "img/minigame/atuan-mimi/3-nua.jpg", fullUrl: "img/minigame/atuan-mimi/3-full.jpg", options: ["ATuấn", "Ngọc Như", "Phùng", "Vmt"], answer: "ATuấn" },
+        { halfUrl: "img/minigame/atuan-mimi/4-nua.jpg", fullUrl: "img/minigame/atuan-mimi/4-full.jpg", options: ["Ngọc Như", "Khang", "Q.Anh", "T.Vy"], answer: "Ngọc Như" },
+        { halfUrl: "img/minigame/atuan-mimi/5-nua.jpg", fullUrl: "img/minigame/atuan-mimi/5-full.jpg", options: ["ATuấn", "Ngọc Như", "Khánh", "Q.Hương"], answer: "ATuấn" }
+      ],
+      "10A1 dìm/10A1 dìm/Khang Khôi": [
+        // 5 tấm bị che nửa (ban đầu)
+        { halfUrl: "img/minigame/khang-khoi/1-nua.jpg", fullUrl: "img/minigame/khang-khoi/1-full.jpg", options: ["Khang", "Khôi", "ATuấn", "Ngọc Như"], answer: "Khang" },
+        { halfUrl: "img/minigame/khang-khoi/2-nua.jpg", fullUrl: "img/minigame/khang-khoi/2-full.jpg", options: ["Khôi", "Khang", "Hải Hà", "Khánh"], answer: "Khôi" },
+        { halfUrl: "img/minigame/khang-khoi/3-nua.jpg", fullUrl: "img/minigame/khang-khoi/3-full.jpg", options: ["Khang", "Khôi", "Phùng", "Vmt"], answer: "Khang" },
+        { halfUrl: "img/minigame/khang-khoi/4-nua.jpg", fullUrl: "img/minigame/khang-khoi/4-full.jpg", options: ["Khôi", "Khang", "Q.Anh", "T.Vy"], answer: "Khôi" },
+        { halfUrl: "img/minigame/khang-khoi/5-nua.jpg", fullUrl: "img/minigame/khang-khoi/5-full.jpg", options: ["Khang", "Khôi", "Khánh", "Q.Hương"], answer: "Khang" }
+      ]
+    };
 
 /* =====================================================================
    MẬT KHẨU & 5 GỢI Ý CHO TỪNG MỤC KHÓA
@@ -1483,8 +1477,8 @@ function buildLockUI(key, onUnlock) {
   root.className = "lock-screen";
 
   let unlockedHintCount = 0;
-  let mg1Pool = shuffle(MINIGAME1_DATA);
-  let mg1Idx = 0;
+	const folderPool = MINIGAME1_DATA[key] || [];
+      let mg1Pool = shuffle(folderPool);  let mg1Idx = 0;
   let mg1Locked = false;
 
   const header = document.createElement("div");
@@ -1577,20 +1571,54 @@ function buildLockUI(key, onUnlock) {
     container.innerHTML = `<strong>💡 Gợi ý (tổng 5 gợi ý — đã hiện ${unlockedHintCount}/5):</strong><ul>${itemsHtml}</ul>`;
   };
 
-  const renderMg1Question = () => {
-    mg1Locked = false;
-    if (mg1Idx >= mg1Pool.length) {
-      mg1Pool = shuffle(MINIGAME1_DATA);
-      mg1Idx = 0;
-    }
-    const q = mg1Pool[mg1Idx];
-    const imgEl = mg1Card.querySelector(".mg1-img");
-    const msgEl = mg1Card.querySelector(".mg1-msg");
-    msgEl.innerHTML = "";
-    imgEl.src = q.url;
-    imgEl.onerror = () => {
-      msgEl.innerHTML = `<div class="msg-error">Chưa thấy ảnh <code>${q.url}</code> trong thư mục <code>img</code> trên GitHub.</div>`;
-    };
+ const renderMg1Question = () => {
+        mg1Locked = false;
+        if (!mg1Pool.length) return;
+        if (mg1Idx >= mg1Pool.length) {
+          mg1Pool = shuffle(folderPool);
+          mg1Idx = 0;
+        }
+        const q = mg1Pool[mg1Idx];
+        const imgEl = mg1Card.querySelector(".mg1-img");
+        const msgEl = mg1Card.querySelector(".mg1-msg");
+
+        msgEl.innerHTML = "";
+        imgEl.src = q.halfUrl;
+        imgEl.onerror = () => {
+          msgEl.innerHTML = `<div class="msg-error">Chưa thấy ảnh <code>${imgEl.src}</code> trên GitHub.</div>`;
+        };
+
+        const optsWrap = mg1Card.querySelector(".mg1-options");
+        optsWrap.innerHTML = "";
+        shuffle(q.options).forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mg1-opt-btn";
+          btn.textContent = opt;
+          btn.addEventListener("click", () => {
+            if (mg1Locked) return;
+            mg1Locked = true;
+            optsWrap.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+
+            if (opt === q.answer) {
+              imgEl.src = q.fullUrl;
+              if (unlockedHintCount < cfg.hints.length) {
+                unlockedHintCount++;
+              }
+              msgEl.innerHTML = `<div class="msg-ok">Đúng rồi! Đã đổi sang ảnh full &amp; mở gợi ý ${unlockedHintCount}/5 🎉</div>`;
+              renderHints(mg1Card.querySelector(".hint-box"));
+              mg1Card.querySelector(".btn-go-pass").classList.remove("hidden");
+              mg1Idx++;
+              setTimeout(renderMg1Question, 1400);
+            } else {
+              msgEl.innerHTML = `<div class="msg-error">Sai rồi! Đổi sang tấm khác nha...</div>`;
+              mg1Idx++;
+              setTimeout(renderMg1Question, 750);
+            }
+          });
+          optsWrap.appendChild(btn);
+        });
+      };
 
     const optsWrap = mg1Card.querySelector(".mg1-options");
     optsWrap.innerHTML = "";
