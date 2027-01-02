@@ -1477,16 +1477,45 @@ function buildLockUI(key, onUnlock) {
   root.className = "lock-screen";
 
   let unlockedHintCount = 0;
-	const folderPool = MINIGAME1_DATA[key] || [];
-      let mg1Pool = shuffle(folderPool);  let mg1Idx = 0;
+  const folderPool = MINIGAME1_DATA[key] || [];
+  let mg1Pool = shuffle(folderPool);
+  let mg1Idx = 0;
   let mg1Locked = false;
+  let mg1Timer = null;
+  let mg2Left = 5;
+  let mg2Timer = null;
+
+  const stopMg1Timer = () => {
+    if (mg1Timer) {
+      clearTimeout(mg1Timer);
+      mg1Timer = null;
+    }
+  };
+
+  const stopMg2Timer = () => {
+    if (mg2Timer) {
+      clearInterval(mg2Timer);
+      mg2Timer = null;
+    }
+  };
+
+  // Preload sẵn ảnh nửa & ảnh full để chuyển mượt không nháy trắng
+  (folderPool || []).forEach((item) => {
+    if (item?.halfUrl) {
+      const i = new Image();
+      i.src = item.halfUrl;
+    }
+    if (item?.fullUrl) {
+      const i = new Image();
+      i.src = item.fullUrl;
+    }
+  });
 
   const header = document.createElement("div");
   header.className = "lock-header";
   header.innerHTML = `<h4>🔒 Mục "${title}" đang khóa</h4><p>Chọn 1 trong 2 box dưới đây</p>`;
   root.appendChild(header);
 
-  // 2 box chính: 1 bên chơi minigame nhận gợi ý, 1 bên nhập trực tiếp mật khẩu
   const choices = document.createElement("div");
   choices.className = "lock-choices";
   choices.innerHTML = `
@@ -1509,10 +1538,11 @@ function buildLockUI(key, onUnlock) {
   mg1Card.innerHTML = `
     <h4>🎮 Minigame 1: Ảnh này là của ai?</h4>
     <p style="color:var(--muted);font-size:0.9rem;margin:4px 0;">Đúng sẽ hiện gợi ý · Sai sẽ đổi sang ảnh khác</p>
-	<div class="mg1-img-wrap" style="position:relative;">
+    <div class="mg1-img-wrap" style="position:relative;">
       <img src="" alt="Ảnh nửa" class="mg1-img mg1-img-half" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 0.25s;">
       <img src="" alt="Ảnh full" class="mg1-img mg1-img-full" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 0.25s;">
-    </div>    <div class="mg1-options"></div>
+    </div>
+    <div class="mg1-options"></div>
     <div class="mg1-msg"></div>
     <div class="hint-box hidden"></div>
     <div style="margin-top:14px;">
@@ -1530,7 +1560,7 @@ function buildLockUI(key, onUnlock) {
     <input type="password" class="pass-input" inputmode="numeric" placeholder="Nhập mật khẩu...">
     <div>
       <button type="button" class="btn-primary btn-submit-pass">Mở khóa</button>
-	  <button type="button" class="btn-secondary btn-go-mg1">🎮 Quay về Minigame 1</button>
+      <button type="button" class="btn-secondary btn-go-mg1">🎮 Quay về Minigame 1</button>
       <button type="button" class="btn-secondary btn-back-choices">← Quay lại</button>
     </div>
     <div class="pass-msg"></div>
@@ -1538,7 +1568,7 @@ function buildLockUI(key, onUnlock) {
   `;
   root.appendChild(passCard);
 
-  // Khung Minigame 2 (khi nhập sai mật khẩu)
+  // Khung Minigame 2
   const mg2Card = document.createElement("div");
   mg2Card.className = "lock-card hidden";
   mg2Card.innerHTML = `
@@ -1549,14 +1579,15 @@ function buildLockUI(key, onUnlock) {
     </div>
     <div class="mg2-msg"></div>
     <div style="margin-top:10px;">
-	  <button type="button" class="btn-secondary btn-go-mg1">🎮 Chơi Minigame 1</button>
+      <button type="button" class="btn-secondary btn-go-mg1">🎮 Chơi Minigame 1</button>
       <button type="button" class="btn-secondary btn-back-choices">← Quay lại</button>
     </div>
   `;
   root.appendChild(mg2Card);
 
   const showOnly = (el) => {
-	stopMg2Timer();
+    stopMg1Timer();
+    stopMg2Timer();
     choices.style.display = el === choices ? "" : "none";
     mg1Card.classList.toggle("hidden", el !== mg1Card);
     passCard.classList.toggle("hidden", el !== passCard);
@@ -1576,38 +1607,8 @@ function buildLockUI(key, onUnlock) {
     container.innerHTML = `<strong>💡 Gợi ý (tổng 5 gợi ý — đã hiện ${unlockedHintCount}/5):</strong><ul>${itemsHtml}</ul>`;
   };
 
- const renderMg1Question = () => {
-        mg1Locked = false;
-        if (!mg1Pool.length) return;
-        if (mg1Idx >= mg1Pool.length) {
-          mg1Pool = shuffle(folderPool);
-          mg1Idx = 0;
-        }
-        const q = mg1Pool[mg1Idx];
-        const imgEl = mg1Card.querySelector(".mg1-img");
-        const msgEl = mg1Card.querySelector(".mg1-msg");
-
-        msgEl.innerHTML = "";
-        imgEl.src = q.halfUrl;
-        imgEl.onerror = () => {
-          msgEl.innerHTML = `<div class="msg-error">Chưa thấy ảnh <code>${imgEl.src}</code> trên GitHub.</div>`;
-        };
-
-let mg1Timer = null;
-
-  (folderPool || []).forEach((item) => {
-    if (item?.halfUrl) {
-      const i = new Image();
-      i.src = item.halfUrl;
-    }
-    if (item?.fullUrl) {
-      const i = new Image();
-      i.src = item.fullUrl;
-    }
-  });
-
   const renderMg1Question = () => {
-    clearTimeout(mg1Timer);
+    stopMg1Timer();
     mg1Locked = false;
     if (!mg1Pool.length) return;
     if (mg1Idx >= mg1Pool.length) {
@@ -1668,14 +1669,7 @@ let mg1Timer = null;
             mg1Idx++;
             mg1Timer = setTimeout(renderMg1Question, 1800);
           };
-			root.querySelectorAll(".btn-go-mg1").forEach((btn) => {
-   			 btn.addEventListener("click", () => {
-    		  showOnly(mg1Card);
-    		  renderHints(mg1Card.querySelector(".hint-box"));
-    		  renderMg1Question();
-   			 });
- 			 });
-			
+
           if (typeof fullEl.decode === "function") {
             fullEl.decode().then(revealFull).catch(revealFull);
           } else if (fullEl.complete) {
@@ -1692,45 +1686,6 @@ let mg1Timer = null;
       });
       optsWrap.appendChild(btn);
     });
-  };
-
-    const optsWrap = mg1Card.querySelector(".mg1-options");
-    optsWrap.innerHTML = "";
-    shuffle(q.options).forEach((opt) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "mg1-opt-btn";
-      btn.textContent = opt;
-      btn.addEventListener("click", () => {
-        if (mg1Locked) return;
-        mg1Locked = true;
-        if (opt === q.answer) {
-          if (unlockedHintCount < cfg.hints.length) {
-            unlockedHintCount++;
-          }
-          msgEl.innerHTML = `<div class="msg-ok">Đúng rồi! Đã mở gợi ý ${unlockedHintCount}/5 🎉</div>`;
-          renderHints(mg1Card.querySelector(".hint-box"));
-          mg1Card.querySelector(".btn-go-pass").classList.remove("hidden");
-          mg1Idx++;
-          setTimeout(renderMg1Question, 850);
-        } else {
-          msgEl.innerHTML = `<div class="msg-error">Sai rồi! Đổi sang ảnh khác nha...</div>`;
-          mg1Idx++;
-          setTimeout(renderMg1Question, 650);
-        }
-      });
-      optsWrap.appendChild(btn);
-    });
-  };
-
-let mg2Left = 5;
-  let mg2Timer = null;
-
-  const stopMg2Timer = () => {
-    if (mg2Timer) {
-      clearInterval(mg2Timer);
-      mg2Timer = null;
-    }
   };
 
   const moveStar = (shortHop = true) => {
@@ -1823,6 +1778,14 @@ let mg2Left = 5;
     renderHints(passCard.querySelector(".pass-hints"));
     passCard.querySelector(".pass-msg").innerHTML = "";
     passCard.querySelector(".pass-input").focus();
+  });
+
+  root.querySelectorAll(".btn-go-mg1").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      showOnly(mg1Card);
+      renderHints(mg1Card.querySelector(".hint-box"));
+      renderMg1Question();
+    });
   });
 
   root.querySelectorAll(".btn-back-choices").forEach((b) => {
