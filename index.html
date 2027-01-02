@@ -2323,6 +2323,27 @@ function renderBirthdayTable(rows) {
   searchInput.addEventListener("input", () => draw(searchInput.value));
 }
 
+function formatCellValue(cell) {
+  if (cell instanceof Date && !Number.isNaN(cell.getTime())) {
+    const dd = String(cell.getDate()).padStart(2, "0");
+    const mm = String(cell.getMonth() + 1).padStart(2, "0");
+    const yyyy = cell.getFullYear();
+    return `${dd}/${mm}/${yyyy}`;
+  }
+  const str = String(cell ?? "").trim();
+  const m = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+  if (m) {
+    const dd = m[1].padStart(2, "0");
+    const mm = m[2].padStart(2, "0");
+    let yyyy = m[3];
+    if (yyyy.length === 2) {
+      yyyy = Number(yyyy) > 50 ? `19${yyyy}` : `20${yyyy}`;
+    }
+    return `${dd}/${mm}/${yyyy}`;
+  }
+  return str;
+}
+	  
 async function loadBirthdayExcel() {
   if (birthdayLoaded) return;
   const wrap = document.getElementById("sinhnhat-content");
@@ -2336,7 +2357,12 @@ async function loadBirthdayExcel() {
       const buf = await res.arrayBuffer();
       const wb = XLSX.read(buf, { type: "array" });
       const firstSheet = wb.Sheets[wb.SheetNames[0]];
-      const rows = XLSX.utils.sheet_to_json(firstSheet, { header: 1, raw: false });
+	const rawRows = XLSX.utils.sheet_to_json(firstSheet, {
+        header: 1,
+        raw: true,
+        cellDates: true
+      });
+      const rows = rawRows.map((r) => r.map(formatCellValue));
       birthdayLoaded = true;
       renderBirthdayTable(rows);
     } else {
