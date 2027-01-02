@@ -2325,11 +2325,23 @@ function renderBirthdayTable(rows) {
 
 function formatCellValue(cell) {
   if (cell instanceof Date && !Number.isNaN(cell.getTime())) {
-    const dd = String(cell.getDate()).padStart(2, "0");
-    const mm = String(cell.getMonth() + 1).padStart(2, "0");
-    const yyyy = cell.getFullYear();
+    const dd = String(cell.getUTCDate()).padStart(2, "0");
+    const mm = String(cell.getUTCMonth() + 1).padStart(2, "0");
+    const yyyy = cell.getUTCFullYear();
     return `${dd}/${mm}/${yyyy}`;
   }
+
+  // Số serial ngày của Excel (thường nằm khoảng 20000 - 60000)
+  if (typeof cell === "number" && Number.isFinite(cell) && cell > 20000 && cell < 80000) {
+    const excelEpochMs = Date.UTC(1899, 11, 30);
+    const ms = excelEpochMs + Math.round(cell) * 86400000;
+    const d = new Date(ms);
+    const dd = String(d.getUTCDate()).padStart(2, "0");
+    const mm = String(d.getUTCMonth() + 1).padStart(2, "0");
+    const yyyy = d.getUTCFullYear();
+    return `${dd}/${mm}/${yyyy}`;
+  }
+
   const str = String(cell ?? "").trim();
   const m = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
   if (m) {
@@ -2341,6 +2353,7 @@ function formatCellValue(cell) {
     }
     return `${dd}/${mm}/${yyyy}`;
   }
+
   return str;
 }
 	  
