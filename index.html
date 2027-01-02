@@ -1598,19 +1598,22 @@ const renderMg1Question = () => {
     mg1Idx = 0;
   }
   const q = mg1Pool[mg1Idx];
-  const imgEl = mg1Card.querySelector(".mg1-img");
+  const halfEl = mg1Card.querySelector(".mg1-img-half");
+  const fullEl = mg1Card.querySelector(".mg1-img-full");
   const msgEl = mg1Card.querySelector(".mg1-msg");
 
   msgEl.innerHTML = "";
-  imgEl.onload = null;
-  imgEl.onerror = () => {
-    msgEl.innerHTML = `<div class="msg-error">Không tải được ảnh: <code>${imgEl.src}</code></div>`;
-  };
-  imgEl.src = q.halfUrl;
+  halfEl.style.opacity = "1";
+  fullEl.style.opacity = "0";
+  halfEl.src = q.halfUrl;
+  fullEl.src = q.fullUrl;
 
-  // Tải ngầm trước ảnh full của câu hiện tại
-  const preloader = new Image();
-  preloader.src = q.fullUrl;
+  halfEl.onerror = () => {
+    msgEl.innerHTML = `<div class="msg-error">Chưa thấy ảnh nửa: <code>${q.halfUrl}</code></div>`;
+  };
+  fullEl.onerror = () => {
+    msgEl.innerHTML = `<div class="msg-error">Chưa thấy ảnh full: <code>${q.fullUrl}</code></div>`;
+  };
 
   const optsWrap = mg1Card.querySelector(".mg1-options");
   optsWrap.innerHTML = "";
@@ -1625,37 +1628,16 @@ const renderMg1Question = () => {
       optsWrap.querySelectorAll("button").forEach((b) => { b.disabled = true; });
 
       if (opt === q.answer) {
+        halfEl.style.opacity = "0";
+        fullEl.style.opacity = "1";
         if (unlockedHintCount < cfg.hints.length) {
           unlockedHintCount++;
         }
-        msgEl.innerHTML = `<div class="msg-ok">Đúng rồi! Đã mở gợi ý ${unlockedHintCount}/5 🎉 (đang hiện ảnh full...)</div>`;
+        msgEl.innerHTML = `<div class="msg-ok">Đúng rồi! Đã đổi sang ảnh full &amp; mở gợi ý ${unlockedHintCount}/5 🎉</div>`;
         renderHints(mg1Card.querySelector(".hint-box"));
         mg1Card.querySelector(".btn-go-pass").classList.remove("hidden");
         mg1Idx++;
-
-        // Chờ ảnh full tải xong hẳn rồi mới đếm 1.8 giây chuyển câu
-        let moved = false;
-        const goNext = () => {
-          if (moved) return;
-          moved = true;
-          setTimeout(renderMg1Question, 1800);
-        };
-
-        imgEl.onload = () => {
-          msgEl.innerHTML = `<div class="msg-ok">Đúng rồi! Đã đổi sang ảnh full &amp; mở gợi ý ${unlockedHintCount}/5 🎉</div>`;
-          goNext();
-        };
-        imgEl.onerror = () => {
-          msgEl.innerHTML = `<div class="msg-error">Lỗi tải ảnh full: <code>${q.fullUrl}</code></div>`;
-          goNext();
-        };
-
-        imgEl.src = q.fullUrl;
-        // Nếu ảnh đã nằm sẵn trong cache điện thoại thì onload đôi khi không bắn lại
-        if (imgEl.complete && imgEl.naturalWidth > 0) {
-          msgEl.innerHTML = `<div class="msg-ok">Đúng rồi! Đã đổi sang ảnh full &amp; mở gợi ý ${unlockedHintCount}/5 🎉</div>`;
-          goNext();
-        }
+        setTimeout(renderMg1Question, 1800);
       } else {
         msgEl.innerHTML = `<div class="msg-error">Sai rồi! Đổi sang tấm khác nha...</div>`;
         mg1Idx++;
