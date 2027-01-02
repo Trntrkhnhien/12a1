@@ -1588,6 +1588,23 @@ function buildLockUI(key, onUnlock) {
           msgEl.innerHTML = `<div class="msg-error">Chưa thấy ảnh <code>${imgEl.src}</code> trên GitHub.</div>`;
         };
 
+const renderMg1Question = () => {
+        mg1Locked = false;
+        if (!mg1Pool.length) return;
+        if (mg1Idx >= mg1Pool.length) {
+          mg1Pool = shuffle(folderPool);
+          mg1Idx = 0;
+        }
+        const q = mg1Pool[mg1Idx];
+        const imgEl = mg1Card.querySelector(".mg1-img");
+        const msgEl = mg1Card.querySelector(".mg1-msg");
+
+        msgEl.innerHTML = "";
+        imgEl.src = q.halfUrl;
+        imgEl.onerror = () => {
+          msgEl.innerHTML = `<div class="msg-error">Chưa thấy ảnh <code>${imgEl.src}</code> trên GitHub.</div>`;
+        };
+
         const optsWrap = mg1Card.querySelector(".mg1-options");
         optsWrap.innerHTML = "";
         shuffle(q.options).forEach((opt) => {
