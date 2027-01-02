@@ -1554,6 +1554,7 @@ function buildLockUI(key, onUnlock) {
   root.appendChild(mg2Card);
 
   const showOnly = (el) => {
+	stopMg2Timer();
     choices.style.display = el === choices ? "" : "none";
     mg1Card.classList.toggle("hidden", el !== mg1Card);
     passCard.classList.toggle("hidden", el !== passCard);
@@ -1713,22 +1714,65 @@ let mg1Timer = null;
     });
   };
 
-  let mg2Left = 5;
-  const moveStar = () => {
+let mg2Left = 5;
+  let mg2Timer = null;
+
+  const stopMg2Timer = () => {
+    if (mg2Timer) {
+      clearInterval(mg2Timer);
+      mg2Timer = null;
+    }
+  };
+
+  const moveStar = (shortHop = true) => {
     const arena = mg2Card.querySelector(".mg2-arena");
     const star = mg2Card.querySelector(".mg2-target");
-    const maxX = Math.max(10, arena.clientWidth - 52);
-    const maxY = Math.max(10, arena.clientHeight - 52);
-    star.style.left = `${Math.floor(Math.random() * maxX)}px`;
-    star.style.top = `${Math.floor(Math.random() * maxY)}px`;
+    if (!arena || !star || mg2Card.classList.contains("hidden")) return;
+
+    const starW = star.offsetWidth || 54;
+    const starH = star.offsetHeight || 54;
+    const maxX = Math.max(8, arena.clientWidth - starW - 8);
+    const maxY = Math.max(8, arena.clientHeight - starH - 8);
+
+    const curX = parseFloat(star.style.left);
+    const curY = parseFloat(star.style.top);
+
+    let nextX;
+    let nextY;
+
+    if (shortHop && !Number.isNaN(curX) && !Number.isNaN(curY)) {
+      const stepX = 65 + Math.random() * 35;
+      const stepY = 50 + Math.random() * 30;
+      const dirX = Math.random() < 0.5 ? -1 : 1;
+      const dirY = Math.random() < 0.5 ? -1 : 1;
+
+      nextX = curX + dirX * stepX;
+      nextY = curY + dirY * stepY;
+
+      if (nextX < 8) nextX = 8 + stepX * 0.5;
+      if (nextX > maxX) nextX = maxX - stepX * 0.5;
+      if (nextY < 8) nextY = 8 + stepY * 0.5;
+      if (nextY > maxY) nextY = maxY - stepY * 0.5;
+    } else {
+      nextX = 8 + Math.random() * Math.max(1, maxX - 8);
+      nextY = 8 + Math.random() * Math.max(1, maxY - 8);
+    }
+
+    star.style.left = `${Math.min(maxX, Math.max(8, Math.round(nextX)))}px`;
+    star.style.top = `${Math.min(maxY, Math.max(8, Math.round(nextY)))}px`;
   };
 
   const startMg2 = () => {
+    stopMg2Timer();
     mg2Left = 5;
     mg2Card.querySelector(".mg2-left").textContent = mg2Left;
     mg2Card.querySelector(".mg2-msg").innerHTML = "";
     showOnly(mg2Card);
-    requestAnimationFrame(moveStar);
+
+    setTimeout(() => {
+      moveStar(false);
+      mg2Timer = setInterval(() => moveStar(true), 600);
+    }, 50);
   };
 
   mg2Card.querySelector(".mg2-target").addEventListener("click", () => {
@@ -1736,6 +1780,7 @@ let mg1Timer = null;
     mg2Left--;
     mg2Card.querySelector(".mg2-left").textContent = mg2Left;
     if (mg2Left === 0) {
+      stopMg2Timer();
       if (unlockedHintCount < cfg.hints.length) {
         unlockedHintCount++;
       }
@@ -1747,7 +1792,7 @@ let mg1Timer = null;
         passCard.querySelector(".pass-input").focus();
       }, 850);
     } else {
-      moveStar();
+      moveStar(true);
     }
   });
 
