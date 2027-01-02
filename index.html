@@ -1589,53 +1589,61 @@ function buildLockUI(key, onUnlock) {
         };
 
 const renderMg1Question = () => {
-        mg1Locked = false;
-        if (!mg1Pool.length) return;
-        if (mg1Idx >= mg1Pool.length) {
-          mg1Pool = shuffle(folderPool);
-          mg1Idx = 0;
-        }
-        const q = mg1Pool[mg1Idx];
-        const imgEl = mg1Card.querySelector(".mg1-img");
-        const msgEl = mg1Card.querySelector(".mg1-msg");
+  mg1Locked = false;
+  if (!mg1Pool.length) return;
+  if (mg1Idx >= mg1Pool.length) {
+    mg1Pool = shuffle(folderPool);
+    mg1Idx = 0;
+  }
+  const q = mg1Pool[mg1Idx];
+  const imgEl = mg1Card.querySelector(".mg1-img");
+  const msgEl = mg1Card.querySelector(".mg1-msg");
 
-        msgEl.innerHTML = "";
-        imgEl.src = q.halfUrl;
+  msgEl.innerHTML = "";
+  imgEl.src = q.halfUrl;
+
+  // Tải ngầm ảnh full trước để khi đoán đúng hiện ngay trên điện thoại
+  const preloader = new Image();
+  preloader.src = q.fullUrl;
+
+  imgEl.onerror = () => {
+    msgEl.innerHTML = `<div class="msg-error">Không tải được ảnh: <code>${imgEl.src}</code></div>`;
+  };
+
+  const optsWrap = mg1Card.querySelector(".mg1-options");
+  optsWrap.innerHTML = "";
+  shuffle(q.options).forEach((opt) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "mg1-opt-btn";
+    btn.textContent = opt;
+    btn.addEventListener("click", () => {
+      if (mg1Locked) return;
+      mg1Locked = true;
+      optsWrap.querySelectorAll("button").forEach((b) => { b.disabled = true; });
+
+      if (opt === q.answer) {
         imgEl.onerror = () => {
-          msgEl.innerHTML = `<div class="msg-error">Chưa thấy ảnh <code>${imgEl.src}</code> trên GitHub.</div>`;
+          msgEl.innerHTML = `<div class="msg-error">Lỗi tải ảnh full: <code>${q.fullUrl}</code></div>`;
         };
-
-        const optsWrap = mg1Card.querySelector(".mg1-options");
-        optsWrap.innerHTML = "";
-        shuffle(q.options).forEach((opt) => {
-          const btn = document.createElement("button");
-          btn.type = "button";
-          btn.className = "mg1-opt-btn";
-          btn.textContent = opt;
-          btn.addEventListener("click", () => {
-            if (mg1Locked) return;
-            mg1Locked = true;
-            optsWrap.querySelectorAll("button").forEach((b) => { b.disabled = true; });
-
-            if (opt === q.answer) {
-              imgEl.src = q.fullUrl;
-              if (unlockedHintCount < cfg.hints.length) {
-                unlockedHintCount++;
-              }
-              msgEl.innerHTML = `<div class="msg-ok">Đúng rồi! Đã đổi sang ảnh full &amp; mở gợi ý ${unlockedHintCount}/5 🎉</div>`;
-              renderHints(mg1Card.querySelector(".hint-box"));
-              mg1Card.querySelector(".btn-go-pass").classList.remove("hidden");
-              mg1Idx++;
-              setTimeout(renderMg1Question, 1400);
-            } else {
-              msgEl.innerHTML = `<div class="msg-error">Sai rồi! Đổi sang tấm khác nha...</div>`;
-              mg1Idx++;
-              setTimeout(renderMg1Question, 750);
-            }
-          });
-          optsWrap.appendChild(btn);
-        });
-      };
+        imgEl.src = q.fullUrl;
+        if (unlockedHintCount < cfg.hints.length) {
+          unlockedHintCount++;
+        }
+        msgEl.innerHTML = `<div class="msg-ok">Đúng rồi! Đã đổi sang ảnh full &amp; mở gợi ý ${unlockedHintCount}/5 🎉</div>`;
+        renderHints(mg1Card.querySelector(".hint-box"));
+        mg1Card.querySelector(".btn-go-pass").classList.remove("hidden");
+        mg1Idx++;
+        setTimeout(renderMg1Question, 2200);
+      } else {
+        msgEl.innerHTML = `<div class="msg-error">Sai rồi! Đổi sang tấm khác nha...</div>`;
+        mg1Idx++;
+        setTimeout(renderMg1Question, 800);
+      }
+    });
+    optsWrap.appendChild(btn);
+  });
+};
 
     const optsWrap = mg1Card.querySelector(".mg1-options");
     optsWrap.innerHTML = "";
